@@ -1,57 +1,116 @@
 [
   {
+    "_hinweis": "Echter Betrieb. Das Wochen-PDF wechselt seine Adresse; der Link wird jedes Mal auf der Take-away-Seite gesucht.",
+    "id": "hueppin-metzg",
+    "name": "Hüppin Metzg",
+    "category": "metzgerei",
+    "location": {
+      "lat": 47.416576,
+      "lng": 8.54619,
+      "address": "Friesstrasse 44",
+      "zip": "8050",
+      "city": "Zürich"
+    },
+    "openingHours": "Mo–Fr 09:00–14:00 (Tagesmenü & Tageshit ab 11:45)",
+    "phone": "044 301 33 80",
+    "website": "https://www.hueppin-metzg.ch/",
+    "menu_page": "https://www.hueppin-metzg.ch/take-away"
+  },
+  {
     "_hinweis": "Alle Betriebe sind FIKTIV (Beispieldaten für den Prototyp). Koordinaten liegen in Zürich.",
     "id": "baeckerei-sonnenkorn",
     "name": "Bäckerei Sonnenkorn",
     "category": "baeckerei",
-    "location": {"lat": 47.3769, "lng": 8.5417, "address": "Bahnhofstrasse 12", "zip": "8001", "city": "Zürich"},
+    "location": {
+      "lat": 47.3769,
+      "lng": 8.5417,
+      "address": "Bahnhofstrasse 12",
+      "zip": "8001",
+      "city": "Zürich"
+    },
     "openingHours": "Mo–Fr 06:30–18:30",
     "website": "https://example.com/sonnenkorn",
-    "local_pdf": "sample_pdfs/sonnenkorn_wochenmenue.pdf"
+    "local_pdf": "sample_pdfs/sonnenkorn_wochenmenue.pdf",
+    "demo": true
   },
   {
     "id": "konditorei-zuckerhut",
     "name": "Konditorei Zuckerhut",
     "category": "konditorei",
-    "location": {"lat": 47.3717, "lng": 8.5450, "address": "Rämistrasse 5", "zip": "8001", "city": "Zürich"},
+    "location": {
+      "lat": 47.3717,
+      "lng": 8.545,
+      "address": "Rämistrasse 5",
+      "zip": "8001",
+      "city": "Zürich"
+    },
     "openingHours": "Mo–Sa 07:00–18:00",
     "website": "https://example.com/zuckerhut",
-    "local_pdf": "sample_pdfs/zuckerhut_mittag.pdf"
+    "local_pdf": "sample_pdfs/zuckerhut_mittag.pdf",
+    "demo": true
   },
   {
     "id": "restaurant-limmatblick",
     "name": "Restaurant Limmatblick",
     "category": "restaurant",
-    "location": {"lat": 47.3740, "lng": 8.5432, "address": "Limmatquai 40", "zip": "8001", "city": "Zürich"},
+    "location": {
+      "lat": 47.374,
+      "lng": 8.5432,
+      "address": "Limmatquai 40",
+      "zip": "8001",
+      "city": "Zürich"
+    },
     "openingHours": "Mo–Fr 11:30–14:00, 18:00–22:00",
     "website": "https://example.com/limmatblick",
-    "local_pdf": "sample_pdfs/limmatblick_wochenkarte.pdf"
+    "local_pdf": "sample_pdfs/limmatblick_wochenkarte.pdf",
+    "demo": true
   },
   {
     "id": "beck-im-kreis5",
     "name": "Beck im Kreis 5",
     "category": "baeckerei",
-    "location": {"lat": 47.3866, "lng": 8.5245, "address": "Limmatstrasse 210", "zip": "8005", "city": "Zürich"},
+    "location": {
+      "lat": 47.3866,
+      "lng": 8.5245,
+      "address": "Limmatstrasse 210",
+      "zip": "8005",
+      "city": "Zürich"
+    },
     "openingHours": "Mo–Fr 06:00–19:00, Sa 07:00–16:00",
     "website": "https://example.com/kreis5",
-    "local_pdf": "sample_pdfs/kreis5_tagesmenue.pdf"
+    "local_pdf": "sample_pdfs/kreis5_tagesmenue.pdf",
+    "demo": true
   },
   {
     "id": "metzgerei-oerlikon",
     "name": "Metzgerei Huber Oerlikon",
     "category": "metzgerei",
-    "location": {"lat": 47.4111, "lng": 8.5442, "address": "Schaffhauserstrasse 350", "zip": "8050", "city": "Zürich"},
+    "location": {
+      "lat": 47.4111,
+      "lng": 8.5442,
+      "address": "Schaffhauserstrasse 350",
+      "zip": "8050",
+      "city": "Zürich"
+    },
     "openingHours": "Mo–Fr 07:30–18:30",
     "website": "https://example.com/huber",
-    "local_pdf": "sample_pdfs/huber_mittagstisch.pdf"
+    "local_pdf": "sample_pdfs/huber_mittagstisch.pdf",
+    "demo": true
   },
   {
     "id": "cafe-wiedikon",
     "name": "Café Gleis Wiedikon",
     "category": "cafe",
-    "location": {"lat": 47.3712, "lng": 8.5235, "address": "Birmensdorferstrasse 120", "zip": "8003", "city": "Zürich"},
+    "location": {
+      "lat": 47.3712,
+      "lng": 8.5235,
+      "address": "Birmensdorferstrasse 120",
+      "zip": "8003",
+      "city": "Zürich"
+    },
     "openingHours": "Mo–Fr 07:00–17:00",
     "website": "https://example.com/gleis",
-    "local_pdf": "sample_pdfs/gleis_lunch.pdf"
+    "local_pdf": "sample_pdfs/gleis_lunch.pdf",
+    "demo": true
   }
 ]

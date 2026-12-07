@@ -1,0 +1,27 @@
+name: Menü-Auslese prüfen
+
+# Läuft bei Pull Requests, die die Pipeline ändern: Tests + ein echter Abruf der Betriebe (nur lesen).
+# Das Ergebnis pro Betrieb erscheint als Hinweis (Annotation) im Pull Request.
+on:
+  pull_request:
+    paths: ["pipeline/**", ".github/workflows/pipeline-test.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Abhängigkeiten
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet --require-virtualenv -r pipeline/requirements.txt
+      - name: Tests
+        run: cd pipeline && ../.venv/bin/python -m unittest discover -v tests
+      - name: Echte Menüs holen (Probe, wird nicht veröffentlicht)
+        run: cd pipeline && ../.venv/bin/python run.py --online
