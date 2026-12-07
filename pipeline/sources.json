@@ -18,6 +18,95 @@
     "_logo_hinweis": "Logo-Datei liegt (sobald vorhanden) unter web/img/logos/hueppin-metzg.png. Automatisch holen geht nicht: robots.txt von static.wixstatic.com verbietet es."
   },
   {
+    "_hinweis": "Echter Betrieb. Mittagsbuffet steht als Text auf der Webseite (mit Kalenderwoche).",
+    "id": "ziegler-oerlikon",
+    "name": "Ziegler delikat essen",
+    "category": "metzgerei",
+    "location": {
+      "lat": 47.409279,
+      "lng": 8.545771,
+      "address": "Welchogasse 5",
+      "zip": "8050",
+      "city": "Zürich"
+    },
+    "openingHours": "Mo–Fr 08:00–18:30, Sa 07:15–16:00 (Mittagsbuffet zum Mitnehmen)",
+    "phone": "043 288 40 80",
+    "website": "https://www.zieglermetzg.ch/",
+    "menu_html": "https://www.zieglermetzg.ch/metanavigation/mittagsbuffet/",
+    "parser": "ziegler"
+  },
+  {
+    "_hinweis": "Echter Betrieb. Wochenmenü steht als Text auf der Webseite (mit Datum pro Tag).",
+    "id": "panorama-brot",
+    "name": "Panorama Brot",
+    "category": "baeckerei",
+    "location": {
+      "lat": 47.409485,
+      "lng": 8.543797,
+      "address": "Gubelhangstrasse 24",
+      "zip": "8050",
+      "city": "Zürich"
+    },
+    "openingHours": "Mo–Fr 06:30–18:30, Sa 06:30–15:00",
+    "phone": "044 311 70 30",
+    "website": "https://www.panorama-brot.ch/",
+    "menu_html": "https://www.panorama-brot.ch/de/wochenmenue",
+    "parser": "panorama"
+  },
+  {
+    "_hinweis": "Echter Betrieb. Gleiches Wochen-PDF für alle Filialen; Link wechselt wöchentlich (KW im Dateinamen).",
+    "id": "fleischli-oerlikon",
+    "name": "Bäckerei Fleischli Oerlikon",
+    "category": "baeckerei",
+    "location": {
+      "lat": 47.409687,
+      "lng": 8.546097,
+      "address": "Schaffhauserstrasse 351",
+      "zip": "8050",
+      "city": "Zürich"
+    },
+    "openingHours": "Mo–Fr 06:00–19:00, Sa 06:00–17:00, So 07:30–14:00",
+    "phone": "044 850 00 25",
+    "website": "https://www.fleischli.swiss/",
+    "menu_page": "https://www.fleischli.swiss/angebot/menue/",
+    "pdf_layout": "fleischli"
+  },
+  {
+    "id": "fleischli-schwamendingen",
+    "name": "Bäckerei Fleischli Schwamendingen",
+    "category": "baeckerei",
+    "location": {
+      "lat": 47.407486,
+      "lng": 8.586533,
+      "address": "Überlandstrasse 401",
+      "zip": "8051",
+      "city": "Zürich"
+    },
+    "openingHours": "Täglich ab 06:00 (So ab 07:00)",
+    "phone": "044 700 03 13",
+    "website": "https://www.fleischli.swiss/",
+    "menu_page": "https://www.fleischli.swiss/angebot/menue/",
+    "pdf_layout": "fleischli"
+  },
+  {
+    "_hinweis": "Echter Betrieb. Wochenmenü als Text auf der Bistro-Seite, ohne Datum (gilt für die laufende Woche).",
+    "id": "arnold-glattbrugg",
+    "name": "Arnold's Bistro (Stadtmetzgerei Arnold)",
+    "category": "metzgerei",
+    "location": {
+      "lat": 47.429867,
+      "lng": 8.560537,
+      "address": "Schaffhauserstrasse 50",
+      "zip": "8152",
+      "city": "Glattbrugg"
+    },
+    "openingHours": "Bistro Mo 09:00–14:00, Di–Fr 07:00–18:00, Sa 07:00–16:00; Menüs ab 11:00",
+    "phone": "044 810 63 16",
+    "website": "https://www.metzgereiarnold.ch/",
+    "menu_html": "https://www.metzgereiarnold.ch/bistro/",
+    "parser": "arnold"
+  },
+  {
     "_hinweis": "Alle Betriebe sind FIKTIV (Beispieldaten für den Prototyp). Koordinaten liegen in Zürich.",
     "id": "baeckerei-sonnenkorn",
     "name": "Bäckerei Sonnenkorn",

@@ -13,10 +13,10 @@ window.THEME={
   empty:"Heute ist die Küche hier leider zu. Umkreis vergrössern oder Filter lockern.",
   markerHtml:(b,i)=>`<div class="pin" style="animation-delay:${i*90}ms"><span class="${b.logo?"logo":""}" style="background-image:url('${bizImg(b)}')"></span></div>`,
   popup:b=>`<div class="pop"><b>${esc(b.name)}</b>${b.demo?' <span class="demo">Beispiel</span>':""}<small>${esc(CATS[b.category])} · ${distTxt(b.dist)} · ${walkMin(b.dist)} Min. zu Fuss</small><small class="pop-day">${esc(dayLabel(state.day))}</small>
-    ${b.items.map(i=>`<div class="pd"><span>${esc(i.title)}</span><i></i><em>Fr. ${chf(i.priceChf)}</em></div>`).join("")}
+    ${b.items.map(i=>`<div class="pd"><span>${esc(i.title)}</span><i></i><em>${i.priceChf!=null?"Fr. "+chf(i.priceChf):""}</em></div>`).join("")}
     <button class="week-btn" data-week="${esc(b.id)}">Ganzer Wochenplan ›</button></div>`,
   // Ein Gericht (für Liste und Wochenplan)
-  dish:it=>`<div class="dish"><div class="line"><span class="dt">${esc(it.title)}</span><i></i><span class="price">Fr. ${chf(it.priceChf)}</span></div>
+  dish:it=>`<div class="dish"><div class="line"><span class="dt">${esc(it.title)}</span><i></i><span class="price">${it.priceChf!=null?"Fr. "+chf(it.priceChf):""}</span></div>
       ${it.description?`<div class="dd">${esc(it.description)}</div>`:""}
       ${it.tags.length?`<div class="tags">${it.tags.map(t=>`<span class="tag t-${esc(t)}">${esc(t)}</span>`).join(" · ")}</div>`:""}</div>`,
   card:(b,i)=>`<article class="card" data-id="${esc(b.id)}" style="animation-delay:${i*80}ms;--tilt:${(i%2?1:-1)*0.6}deg">

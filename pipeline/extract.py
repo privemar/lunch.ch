@@ -40,10 +40,11 @@ TAG_KEYWORDS = {
     "vegetarisch": ["vegetarisch", "vegi", "veggie"],
     "glutenfrei": ["glutenfrei"],
     "laktosefrei": ["laktosefrei"],
-    "fisch": ["fisch", "lachs", "egli", "thon", "forelle", "crevetten"],
+    "fisch": ["fisch", "lachs", "salmone", "egli", "thon", "forelle", "crevetten"],
     "fleisch": ["fleisch", "schinken", "poulet", "rind", "schwein", "kalb", "bratwurst", "geschnetzeltes",
                 "hack", "cordon bleu", "cordon-bleu", "brät", "speck", "hamburger", "wurst", "schüblig",
-                "tatar", "bolognese", "roastbeef", "entrecôte", "involtini", "bäckchen", "salami"],
+                "tatar", "bolognese", "roastbeef", "entrecôte", "involtini", "bäckchen", "salami",
+                "kutteln", "lamm", "truten", "gulasch", "voressen"],
     "suppe": ["suppe"],
     "salat": ["salat", "salad"],
     "dessert": ["dessert", "kuchen", "torte", "apfelwähe"],
@@ -178,7 +179,7 @@ def parse_text(text: str, ref: dt.date | None = None) -> tuple[list[dict], float
     return result, confidence
 
 
-def extract_pdf(path: str, ref: dt.date | None = None) -> tuple[list[dict], float, str]:
+def extract_pdf(path: str, ref: dt.date | None = None, layout: str | None = None) -> tuple[list[dict], float, str]:
     if os.path.getsize(path) > MAX_FILE_BYTES:
         return [], 0.0, ""
     try:
@@ -186,14 +187,110 @@ def extract_pdf(path: str, ref: dt.date | None = None) -> tuple[list[dict], floa
             if len(pdf.pages) > MAX_PAGES:
                 return [], 0.0, ""   # Menükarten haben wenige Seiten; alles darüber → manuell prüfen
             text = "\n".join(page.extract_text() or "" for page in pdf.pages)[:MAX_TEXT_CHARS]
+            words = [w for page in pdf.pages for w in page.extract_words(keep_blank_chars=False)][:20_000] \
+                if layout in LAYOUTS else []
     except Exception as e:   # defekte/präparierte PDFs dürfen die Pipeline nicht stoppen
         print(f"  PDF nicht lesbar: {type(e).__name__}")
         return [], 0.0, ""
     if len(text.strip()) < 30:
         # Vermutlich ein Scan → Stufe 2 (OCR / LLM) nötig
         return [], 0.0, text
-    menus, conf = parse_text(text, ref)
+    if layout in LAYOUTS:
+        menus, conf = LAYOUTS[layout](words, text, ref)
+    else:
+        menus, conf = parse_text(text, ref)
     return menus, conf, text
+
+
+# --- Besondere PDF-Layouts einzelner Betriebe ------------------------------------------------------------
+
+FLEISCHLI_HEADS = ("FLEISCH-MENÜ", "VEGETARISCHES", "SUPPE")
+FLEISCHLI_KIND = ("Fleisch-Menü", "Vegi-Menü", "Suppe")
+
+
+def parse_fleischli(words: list[dict], text: str, ref: dt.date | None = None) -> tuple[list[dict], float]:
+    """Bäckerei Fleischli: drei Spalten (Fleisch-Menü | Vegetarisches Menü | Suppe), Preise im Kopf,
+    darunter pro Wochentag eine Zeile: erste Zeile je Spalte = Gericht, weitere Zeilen = Beilagen.
+    Die Spalten werden über die x-Position der Wörter getrennt (der reine Text vermischt sie)."""
+    week = week_of(text)
+    if not week:
+        return [], 0.0
+    monday = week - dt.timedelta(days=week.weekday())
+    # Spaltengrenzen aus den Überschriften
+    heads = [next((w for w in words if w["text"].upper().startswith(h)), None) for h in FLEISCHLI_HEADS]
+    if not all(heads):
+        return [], 0.0
+    starts = [w["x0"] for w in heads]
+    if not starts[0] < starts[1] < starts[2]:
+        return [], 0.0
+    head_bottom = max(w["bottom"] for w in heads)
+    # Preise: erste Zeile mit «Fr.» unter den Überschriften, nach Spalte
+    prices: list[float | None] = [None, None, None]
+    for w in words:
+        if w["top"] > head_bottom and w["top"] < head_bottom + 40:
+            m = re.fullmatch(r"(\d{1,3})[.,](\d{2})", w["text"])
+            if m:
+                col = 2 if w["x0"] >= starts[2] - 5 else 1 if w["x0"] >= starts[1] - 5 else 0
+                prices[col] = prices[col] or float(f"{m.group(1)}.{m.group(2)}")
+    # Wörter zu Zeilen pro Spalte zusammensetzen (gleiche Höhe ±3 pt)
+    rows: list[tuple[float, int, list[str]]] = []   # (top, spalte, wörter)
+    for w in sorted(words, key=lambda w: (round(w["top"]), w["x0"])):
+        if w["top"] <= head_bottom:
+            continue
+        col = 2 if w["x0"] >= starts[2] - 5 else 1 if w["x0"] >= starts[1] - 5 else 0
+        for r in rows:
+            if abs(r[0] - w["top"]) <= 3 and r[1] == col:
+                r[2].append(w["text"])
+                break
+        else:
+            rows.append((w["top"], col, [w["text"]]))
+    rows.sort(key=lambda r: (r[0], r[1]))
+    menus = []
+    day = None
+    cols: list[list[str]] = [[], [], []]
+
+    def flush():
+        if day is None:
+            return
+        items = []
+        for c in range(3):
+            lines = cols[c]
+            if not lines:
+                continue
+            title = lines[0]
+            desc = ""
+            for l in lines[1:]:   # «Gemüse-» + «Symphonie» → «Gemüse-Symphonie»
+                desc = desc + l if desc.endswith("-") else (desc + " " + l if desc else l)
+            desc = re.sub(r"\s*,\s*$", "", desc)
+            title = clean_text(title, 200)
+            it = {"title": title, "description": clean_text(f"{FLEISCHLI_KIND[c]} · {desc}" if desc else FLEISCHLI_KIND[c], 500),
+                  "priceChf": prices[c], "tags": detect_tags(title + " " + desc + (" suppe" if c == 2 else ""))}
+            if c == 1 and "vegan" not in it["tags"] and "vegetarisch" not in it["tags"]:
+                it["tags"] = [t for t in it["tags"] if t not in ("fleisch", "fisch")] + ["vegetarisch"]
+            items.append(it)
+        if items:
+            menus.append({"date": (monday + dt.timedelta(days=day)).isoformat(), "items": items})
+
+    for top, col, ws in rows:
+        line = " ".join(ws).strip()
+        if SKIP_RE.search(line) or line.lower().startswith(("wir verwenden", "auf anfrage", "oder nach hause")):
+            if col == 0:
+                break
+            continue
+        d = DAY_NAMES.get(line.lower().strip(":"))
+        if d is not None and line.isupper():
+            flush()
+            day, cols = d, [[], [], []]
+            continue
+        if day is not None:
+            cols[col].append(line)
+    flush()
+    n = sum(len(m["items"]) for m in menus)
+    conf = 0.0 if not n else round(min(1.0, len(menus) / 5) * min(1.0, n / (len(menus) * 3)), 2)
+    return menus, conf
+
+
+LAYOUTS = {"fleischli": parse_fleischli}   # {"name": funktion(wörter, text, ref) -> (menus, konfidenz)}
 
 
 def extract_with_llm(pdf_text_or_images, schema: dict):  # pragma: no cover - Skizze

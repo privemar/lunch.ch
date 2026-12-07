@@ -6,6 +6,8 @@
 
 Quellen (sources.json):
   "menu_page": Webseite, auf der der Link zum aktuellen Menü-PDF steht (Link wechselt z.B. wöchentlich)
+  "menu_html" + "parser": Menü steht als Text direkt auf der Webseite (Auslese-Regel in html_menus.py)
+  "pdf_layout": besondere Auslese-Regel für ein PDF (sonst die allgemeine aus extract.py)
   "local_pdf": Beispiel-PDF im Repo
   "demo": true  → fiktiver Beispielbetrieb, wird auf der Seite als «Beispiel» markiert
 """
@@ -92,22 +94,37 @@ def main():
     sources = json.loads((HERE / "sources.json").read_text())
     prev = previous_data()
     out, review = [], []
+    pdf_memo: dict[str, tuple] = {}   # mehrere Filialen mit derselben Menüseite → nur einmal abrufen
     for s in sources:
         if s.get("demo") and args.ohne_beispiele:
             continue
         pdf_path, url, sha = None, None, None
-        if s.get("menu_page"):
+        menus = conf = None
+        if s.get("menu_html"):
+            if args.online:
+                from html_menus import fetch_html, parse_html
+                html = fetch_html(s["menu_html"])
+                if html is not None:
+                    menus, conf = parse_html(s["parser"], html, today)
+                    if menus:
+                        url, sha = s["menu_html"], hashlib.sha256(html).hexdigest()
+                    else:
+                        menus = conf = None
+        elif s.get("menu_page"):
             if args.online:
                 from scrape import find_menu_pdfs, download_pdf
-                pdfs = find_menu_pdfs(s["menu_page"])
-                if pdfs:
-                    url = pdfs[0]
-                    pdf_path, sha, _ = download_pdf(url, HERE / ".cache")
+                if s["menu_page"] not in pdf_memo:
+                    pdfs = find_menu_pdfs(s["menu_page"])
+                    got = (None, None, None)
+                    if pdfs:
+                        got = (pdfs[0],) + download_pdf(pdfs[0], HERE / ".cache")[:2]
+                    pdf_memo[s["menu_page"]] = got
+                url, pdf_path, sha = pdf_memo[s["menu_page"]]
         elif s.get("local_pdf"):
             pdf_path = HERE / s["local_pdf"]
             url = s["local_pdf"]
             sha = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
-        if not pdf_path:
+        if not pdf_path and menus is None:
             old = prev.get(s["id"])
             if old and not old.get("demo"):
                 logo = logo_for(s, args.online)
@@ -118,24 +135,28 @@ def main():
                 print(f"– {s['name']}: kein neues PDF geholt, letzte Daten bleiben ({len(old['menus'])} Tage)")
             else:
                 print(f"– {s['name']}: kein PDF gefunden")
-            if args.online and s.get("menu_page") and in_actions:
-                print(f"::warning title={s['name']}::Kein Menü-PDF auf {s['menu_page']} gefunden oder geladen")
+            page = s.get("menu_page") or s.get("menu_html")
+            if args.online and page and in_actions:
+                print(f"::warning title={s['name']}::Kein Menü auf {page} gefunden oder geladen")
             continue
-        menus, conf, _ = extract_pdf(str(pdf_path))
+        if menus is None:
+            menus, conf, text = extract_pdf(str(pdf_path), layout=s.get("pdf_layout"))
+            if os.environ.get("LUNCH_TEXT_DUMP") == s["id"]:   # Hilfe beim Einrichten neuer PDF-Layouts
+                print("----- PDF-Text " + s["id"] + " -----\n" + text.replace("::", ": :")[:6000])
         if s.get("demo"):
             menus = shift_to_this_week(menus, today)
-        elif s.get("menu_page"):
+        elif s.get("menu_page") or s.get("menu_html"):
             menus = drop_past_weeks(menus, today)
         n = sum(len(m["items"]) for m in menus)
         print(f"✓ {s['name']}: {len(menus)} Tage, {n} Gerichte, Konfidenz {conf}")
         biz = {k: v for k, v in s.items() if not k.startswith("_") and k not in INTERNAL_KEYS}
-        biz["source"] = {"type": "pdf_scrape", "url": url, "sha256": sha,
+        biz["source"] = {"type": "html_scrape" if s.get("menu_html") else "pdf_scrape", "url": url, "sha256": sha,
                          "fetchedAt": dt.datetime.now().isoformat(timespec="seconds"), "confidence": conf}
         biz["menus"] = menus
         logo = logo_for(s, args.online)
         if logo:
             biz["logo"] = logo
-        if s.get("menu_page") and in_actions:
+        if (s.get("menu_page") or s.get("menu_html")) and in_actions:
             level = "notice" if conf >= REVIEW_THRESHOLD else "warning"
             if s.get("logo_url"):
                 print(f"::{'notice' if biz.get('logo') else 'warning'} title={s['name']} Logo::"

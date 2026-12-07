@@ -23,7 +23,7 @@
       "type": "object",
       "description": "Woher das Menü stammt (für Nachvollziehbarkeit)",
       "properties": {
-        "type": { "enum": ["pdf_scrape", "pdf_link_added", "pdf_upload", "self_service", "manual"] },
+        "type": { "enum": ["pdf_scrape", "html_scrape", "pdf_link_added", "pdf_upload", "self_service", "manual"] },
         "url": { "type": "string" },
         "fetchedAt": { "type": "string", "format": "date-time" },
         "sha256": { "type": "string" },
