@@ -14,7 +14,8 @@
     "openingHours": "Mo–Fr 09:00–14:00 (Tagesmenü & Tageshit ab 11:45)",
     "phone": "044 301 33 80",
     "website": "https://www.hueppin-metzg.ch/",
-    "menu_page": "https://www.hueppin-metzg.ch/take-away"
+    "menu_page": "https://www.hueppin-metzg.ch/take-away",
+    "_logo_hinweis": "Logo-Datei liegt (sobald vorhanden) unter web/img/logos/hueppin-metzg.png. Automatisch holen geht nicht: robots.txt von static.wixstatic.com verbietet es."
   },
   {
     "_hinweis": "Alle Betriebe sind FIKTIV (Beispieldaten für den Prototyp). Koordinaten liegen in Zürich.",

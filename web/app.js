@@ -21,6 +21,8 @@ function cleanData(raw) {
     if (lat == null || lng == null || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
     return {
       id: txt(b.id, 100), name: txt(b.name, 120), category: CATS[b.category] ? b.category : "restaurant",
+      // Logo nur aus dem eigenen Ordner img/logos/ (keine fremden Adressen, passt zur CSP)
+      logo: /^img\/logos\/[a-z0-9-]{1,80}\.(png|jpg|webp)$/.test(b.logo || "") ? b.logo : "",
       openingHours: txt(b.openingHours, 120), phone: txt(b.phone, 40), demo: b.demo === true,
       // Link zum Original-Menü nur, wenn es eine echte https-Adresse ist (keine javascript:-Links o.ä.)
       menuUrl: /^https:\/\/[^\s"'<>]+$/.test(b?.source?.url || "") ? b.source.url.slice(0, 500) : "",
@@ -42,6 +44,7 @@ const chf = p => typeof p==="number" ? p.toFixed(2) : "";
 const distTxt = d => d<1 ? Math.round(d*1000)+" m" : d.toFixed(1)+" km";
 const walkMin = d => Math.max(1, Math.round(d*1000/80)); // ~80 m pro Minute
 const catImg = c => T.img.cats[c] || T.img.cats.restaurant;
+const bizImg = b => b.logo || catImg(b.category);   // Logo des Betriebs, sonst Kategorie-Bild
 
 function km(a,b){const R=6371,r=x=>x*Math.PI/180,dLa=r(b.lat-a.lat),dLo=r(b.lng-a.lng);
   const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
@@ -51,8 +54,11 @@ const todayIso=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Zurich"})
 const allDays=[...new Set(data.flatMap(b=>b.menus.map(m=>m.date)))].sort();
 const days=allDays.some(d=>d>=todayIso)?allDays.filter(d=>d>=todayIso):allDays; // vergangene Tage ausblenden
 state.day = days.includes(todayIso) ? todayIso : days[0];
+// "Montag, 7. Dezember" – zeigt auf jeder Karte, für welchen Tag das Menü gilt
+const dayLabel=d=>{const dt=new Date(d+"T12:00");
+  return (d===todayIso?"Heute, ":"")+dt.toLocaleDateString("de-CH",{weekday:"long",day:"numeric",month:"long"});};
 function renderDays(){
-  $("#days").innerHTML=days.map(d=>{const dt=new Date(d+"T12:00");
+  $("#days").innerHTML='<span class="days-label">Tag wählen:</span>'+days.map(d=>{const dt=new Date(d+"T12:00");
     return `<button class="day ${d===state.day?"on":""}" data-d="${esc(d)}"><small>${d===todayIso?"Heute":dt.toLocaleDateString("de-CH",{weekday:"short"})}</small><b>${dt.getDate()}.${dt.getMonth()+1}.</b></button>`}).join("");
 }
 $("#days").onclick=e=>{const b=e.target.closest(".day");if(!b)return;state.day=b.dataset.d;renderDays();render();};
@@ -115,7 +121,7 @@ function render(fit){
     :`<div class="empty">${T.empty||"Keine Mittagsmenüs im gewählten Umkreis. Umkreis vergrössern oder Filter lockern."}</div>`;
 }
 // Klick auf Karte in Liste -> Marker zeigen
-$("#list").addEventListener("click",e=>{const c=e.target.closest("[data-id]");if(!c||e.target.closest("a"))return;
+$("#list").addEventListener("click",e=>{const c=e.target.closest("[data-id]");if(!c||e.target.closest("a,[data-week]"))return;
   const m=markerById[c.dataset.id];if(!m)return;
   if(state.view!=="map"&&innerWidth<1000)document.querySelector('.tab[data-view="map"]').click();
   map.flyTo(m.getLatLng(),16,{duration:.7});setTimeout(()=>m.openPopup(),700);});
@@ -135,3 +141,24 @@ $("#locate").onclick=()=>{
     ()=>{$("#locate").classList.remove("busy");$("#locStatus").textContent="Standort nicht freigegeben – zeige Zürich HB";},{enableHighAccuracy:true,timeout:10000});
 };
 setPos(DEFAULT_POS.lat,DEFAULT_POS.lng,"Zürich HB");
+
+// --- Wochenplan: Klick auf den Namen oder «Ganzer Wochenplan» zeigt alle Tage eines Betriebs ---
+const weekDlg=$("#week");
+function openWeek(id){
+  const b=data.find(x=>x.id===id);if(!b)return;
+  const menus=[...b.menus].sort((x,y)=>x.date<y.date?-1:1);
+  $("#weekBody").innerHTML=`<div class="medal ${b.logo?"logo":""}" style="background-image:url('${bizImg(b)}')"></div>
+    <p class="cat-label">${esc(CATS[b.category])}${b.demo?' <span class="demo">Beispiel</span>':""}</p>
+    <h3 id="weekTitle">${esc(b.name)}</h3>
+    <p class="meta">${esc(b.location.address)}${b.openingHours?" · "+esc(b.openingHours):""}${b.phone?" · Tel. "+esc(b.phone):""}</p>
+    <h4 class="week-h">Wochenplan</h4>
+    ${menus.length?menus.map(m=>`<section class="wday ${m.date===todayIso?"today":""} ${m.date<todayIso?"past":""}">
+      <h5>${esc(dayLabel(m.date))}</h5>${m.items.map(it=>T.dish(it)).join("")}</section>`).join("")
+      :'<p class="meta">Für diese Woche ist noch kein Menü da.</p>'}
+    ${b.menuUrl?`<p class="src"><a href="${esc(b.menuUrl)}" target="_blank" rel="noopener noreferrer nofollow">Original-Menü (PDF) ansehen</a></p>`:""}`;
+  weekDlg.showModal();
+  weekDlg.scrollTop=0;
+}
+document.addEventListener("click",e=>{const w=e.target.closest("[data-week]");if(!w)return;e.preventDefault();e.stopPropagation();openWeek(w.dataset.week);},true);
+weekDlg.querySelector(".week-close").onclick=()=>weekDlg.close();
+weekDlg.addEventListener("click",e=>{if(e.target===weekDlg)weekDlg.close();}); // Klick neben das Fenster schliesst es

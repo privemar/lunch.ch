@@ -121,3 +121,28 @@ footer{margin-top:20px}footer p{text-align:center;color:var(--muted);font-size:1
 /* Link zum Original-Menü des Betriebs */
 .card .src{margin:12px 0 0;text-align:center;font-size:14px}
 .card .src a{color:var(--red)}
+/* Tagesauswahl bleibt beim Scrollen sichtbar; jede Karte nennt den gewählten Tag */
+@media (min-width:800px){.bar{position:sticky;top:0;z-index:1100;background:var(--paper);padding-top:10px}}
+@media (max-width:600px){.days-label{flex-basis:100%;text-align:center;margin:0}}
+.days-label{align-self:center;font-style:italic;color:var(--muted);font-size:14px;margin-right:4px}
+.card .menu-day{margin:0 0 6px;text-align:center;font-family:"Playfair Display",serif;font-size:15px;letter-spacing:.06em;color:var(--red)}
+.pop .pop-day{display:block;color:var(--red);font-style:italic}
+
+/* Wochenplan eines Betriebs (öffnet sich als Fenster) */
+.name-link{all:unset;cursor:pointer;border-bottom:2px dotted var(--line)}
+.name-link:hover,.name-link:focus-visible{color:var(--red);border-bottom-color:var(--red)}
+.week-btn{display:block;margin:12px auto 0;padding:6px 14px;border:1px solid var(--red);border-radius:4px;background:transparent;color:var(--red);font-size:15px}
+.week-btn:hover,.week-btn:focus-visible{background:var(--red);color:#fff8e8}
+.pop .week-btn{margin-top:8px;font-size:14px;padding:4px 10px}
+.week{width:min(640px,94vw);max-height:90vh;padding:26px 24px 20px;border:2px solid var(--red);border-radius:6px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 20px 50px -10px #000a}
+.week::backdrop{background:#2b1d14b3}
+.week h3{font:900 26px/1.15 "Playfair Display",serif;margin:2px 0 4px}
+.week .meta{color:var(--muted);font-style:italic;margin:0 0 6px}
+.week-h{font:700 15px "Playfair Display",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:14px 0 4px}
+.week-close{position:sticky;top:0;float:right;margin:-14px -10px 0 0;width:36px;height:36px;border:0;border-radius:50%;background:var(--paper);font-size:24px;line-height:1}
+.wday{border-top:1px dashed var(--line);padding:10px 0 4px;scroll-margin-top:10px}
+.wday h5{margin:0 0 2px;font:700 18px "Playfair Display",serif;color:var(--red)}
+.wday.today{background:color-mix(in srgb,var(--red) 7%,transparent);border:1px solid var(--red);border-radius:4px;padding:10px 12px 4px}
+.wday.past{opacity:.55}
+/* Echte Logos (meist breit, transparent): ganz zeigen statt zuschneiden */
+.medal.logo,.pin span.logo{background-color:#fff;background-size:84% auto;background-repeat:no-repeat}

@@ -14,6 +14,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 
 from extract import extract_pdf
@@ -21,7 +22,9 @@ from extract import extract_pdf
 HERE = Path(__file__).parent
 WEB_DATA = HERE.parent / "web" / "data"
 REVIEW_THRESHOLD = 0.6
-INTERNAL_KEYS = {"local_pdf", "menu_page"}
+INTERNAL_KEYS = {"local_pdf", "menu_page", "logo_url"}
+LOGO_DIR = HERE.parent / "web" / "img" / "logos"
+LAST_LOGO_ERROR = [""]
 
 
 def previous_data() -> dict[str, dict]:
@@ -46,6 +49,27 @@ def shift_to_this_week(menus: list[dict], today: dt.date) -> list[dict]:
         d = monday + dt.timedelta(days=dt.date.fromisoformat(m["date"]).weekday())
         out.setdefault(d.isoformat(), {"date": d.isoformat(), "items": []})["items"].extend(m["items"])
     return sorted(out.values(), key=lambda m: m["date"])
+
+
+def logo_for(s: dict, online: bool) -> str | None:
+    """Pfad zum Logo (relativ zu web/) – frisch geladen oder bereits im Repo abgelegt."""
+    if not re.fullmatch(r"[a-z0-9-]{1,80}", s["id"]):
+        return None
+    if online and s.get("logo_url"):
+        from scrape import download_logo
+        import contextlib, io
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                download_logo(s["logo_url"], LOGO_DIR, s["id"])
+        except Exception as e:   # ein fehlendes Logo darf die Pipeline nicht stoppen
+            buf.write(f"  Logo nicht geladen: {type(e).__name__}: {str(e)[:120]}")
+        LAST_LOGO_ERROR[0] = buf.getvalue().strip().replace("%", "%25").replace("\n", " ")
+        print(buf.getvalue(), end="")
+    for ext in ("png", "jpg", "webp"):
+        if (LOGO_DIR / f"{s['id']}.{ext}").exists():
+            return f"img/logos/{s['id']}.{ext}"
+    return None
 
 
 def summary(biz: dict) -> str:
@@ -86,6 +110,9 @@ def main():
         if not pdf_path:
             old = prev.get(s["id"])
             if old and not old.get("demo"):
+                logo = logo_for(s, args.online)
+                if logo:
+                    old["logo"] = logo
                 old["menus"] = drop_past_weeks(old.get("menus", []), today)
                 out.append(old)
                 print(f"– {s['name']}: kein neues PDF geholt, letzte Daten bleiben ({len(old['menus'])} Tage)")
@@ -105,8 +132,15 @@ def main():
         biz["source"] = {"type": "pdf_scrape", "url": url, "sha256": sha,
                          "fetchedAt": dt.datetime.now().isoformat(timespec="seconds"), "confidence": conf}
         biz["menus"] = menus
+        logo = logo_for(s, args.online)
+        if logo:
+            biz["logo"] = logo
         if s.get("menu_page") and in_actions:
             level = "notice" if conf >= REVIEW_THRESHOLD else "warning"
+            if s.get("logo_url"):
+                print(f"::{'notice' if biz.get('logo') else 'warning'} title={s['name']} Logo::"
+                      f"{biz.get('logo') or 'nicht geladen – Kategorie-Bild wird gezeigt. ' + LAST_LOGO_ERROR[0]}"
+                      + (f" ({(HERE.parent / 'web' / biz['logo']).stat().st_size} Bytes)" if biz.get('logo') else ""))
             print(f"::{level} title={s['name']} (Konfidenz {conf})::{summary(biz) or 'keine Gerichte erkannt'}")
         (review if conf < REVIEW_THRESHOLD else out).append(biz)
     WEB_DATA.mkdir(parents=True, exist_ok=True)
