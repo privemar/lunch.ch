@@ -160,9 +160,14 @@ def download_logo(url: str, dest_dir: Path, name: str) -> Path | None:
     Der Dateiname kommt aus der Betriebs-ID, nie aus der URL; der Typ wird am Inhalt erkannt."""
     r = polite_get(url)
     if not r or r.status_code != 200:
+        host = urlparse(url).scheme + "://" + urlparse(url).netloc
+        why = "robots.txt verbietet oder nicht lesbar" if host in _robots and not allowed(url) else \
+              f"HTTP {r.status_code}" if r else "nicht erreichbar"
+        print(f"  Logo nicht geladen ({why}): {url}")
         return None
     content = _read_limited(r, MAX_IMG_BYTES)
     if not content:
+        print(f"  Logo zu gross oder leer: {url}")
         return None
     ext = next((e for magic, e in IMG_TYPES.items() if content.startswith(magic)), None)
     if ext == "webp" and content[8:12] != b"WEBP":
