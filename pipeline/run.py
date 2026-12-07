@@ -38,6 +38,16 @@ def drop_past_weeks(menus: list[dict], today: dt.date) -> list[dict]:
     return [m for m in menus if m["date"] >= monday]
 
 
+def shift_to_this_week(menus: list[dict], today: dt.date) -> list[dict]:
+    """Beispielbetriebe: Menüs auf die aktuelle Woche schieben (gleicher Wochentag), damit sie nie veralten."""
+    monday = today - dt.timedelta(days=today.weekday())
+    out = {}
+    for m in menus:
+        d = monday + dt.timedelta(days=dt.date.fromisoformat(m["date"]).weekday())
+        out.setdefault(d.isoformat(), {"date": d.isoformat(), "items": []})["items"].extend(m["items"])
+    return sorted(out.values(), key=lambda m: m["date"])
+
+
 def summary(biz: dict) -> str:
     """Kurze Zusammenfassung für das Protokoll (GitHub Actions zeigt '::notice' als Hinweis an)."""
     lines = []
@@ -85,7 +95,9 @@ def main():
                 print(f"::warning title={s['name']}::Kein Menü-PDF auf {s['menu_page']} gefunden oder geladen")
             continue
         menus, conf, _ = extract_pdf(str(pdf_path))
-        if s.get("menu_page"):
+        if s.get("demo"):
+            menus = shift_to_this_week(menus, today)
+        elif s.get("menu_page"):
             menus = drop_past_weeks(menus, today)
         n = sum(len(m["items"]) for m in menus)
         print(f"✓ {s['name']}: {len(menus)} Tage, {n} Gerichte, Konfidenz {conf}")
