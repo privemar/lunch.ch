@@ -1,0 +1,11 @@
+# Dependabot prüft wöchentlich, ob es neuere (oder sicherheitsrelevante) Versionen gibt, und öffnet dann einen Pull Request.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/pipeline"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
