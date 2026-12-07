@@ -1,0 +1,20 @@
+name: tmp probe
+on:
+  push:
+    branches: [claude/project-thread-owv3x9]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir out && cd out
+          curl -sSL -A "LunchChBot/0.1 (+https://lunch.ch/bot)" https://www.hueppin-metzg.ch/robots.txt -o robots.txt
+          curl -sSL -A "LunchChBot/0.1 (+https://lunch.ch/bot)" https://www.hueppin-metzg.ch/take-away -o page.html
+          curl -sSL -A "LunchChBot/0.1 (+https://lunch.ch/bot)" https://www.hueppin-metzg.ch/_files/ugd/877200_202f44ecc264443f88662a095c66fb30.pdf -o menu.pdf -D pdfheaders.txt
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: out
