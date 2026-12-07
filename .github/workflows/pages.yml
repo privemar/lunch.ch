@@ -5,10 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Sicherheit: standardmässig nur Leserechte. Schreibrechte nur dort, wo sie gebraucht werden.
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: pages
@@ -17,32 +16,13 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-
-      # Einmalig: Higgsfield-Bilder, die noch fehlen, ins Repo holen
-      - name: Fehlende Bilder herunterladen
-        run: |
-          CDN="https://d8j0ntlcm91z4.cloudfront.net/user_3JnyFceKR5eQMKeXuJC9acrA70i"
-          fetch() { # $1 = Zielordner, Rest = HTML-Dateien
-            dir="$1"; shift
-            mkdir -p "$dir"
-            for f in $(grep -ohE 'hf_[0-9a-f_-]+\.png' "$@" | sort -u); do
-              [ -f "$dir/$f" ] || curl -fsSL --retry 3 -o "$dir/$f" "$CDN/$f"
-            done
-          }
-          fetch web/img web/index.html
-          fetch design-vorschlaege/shared/img design-vorschlaege/*/index.html
-
-      - name: Neue Bilder committen
-        run: |
-          git add web/img design-vorschlaege/shared/img
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Bilder lokal ablegen (statt externer Links)"
-            git push
-          fi
+      # Actions sind auf eine feste Version (Commit-Prüfsumme) festgenagelt; Dependabot meldet Updates.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Seite zusammenstellen
         run: |
@@ -51,17 +31,20 @@ jobs:
           cp -r design-vorschlaege _site/design-vorschlaege
           touch _site/.nojekyll
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: _site
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

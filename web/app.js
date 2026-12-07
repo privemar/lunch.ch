@@ -5,10 +5,38 @@ const ICON = {restaurant:"🍴", baeckerei:"🥖", konditorei:"🍰", metzgerei:
 const TAGS = ["vegetarisch","vegan","glutenfrei","fleisch","fisch","suppe","salat"];
 const DEFAULT_POS = {lat:47.3779, lng:8.5403}; // Zürich HB
 const T = window.THEME;
-const data = window.LUNCH_DATA || [];
+
+// --- Sicherheit: Menüdaten stammen aus gescrapten PDFs und gelten als nicht vertrauenswürdig. ---
+// esc() wandelt HTML-Sonderzeichen um, damit Text nie als Code ausgeführt wird (Schutz vor XSS).
+const esc = v => String(v ?? "").replace(/[&<>"'`=\/]/g, c => "&#" + c.charCodeAt(0) + ";");
+// Daten prüfen und auf erwartete Typen/Längen zurechtstutzen; ungültige Einträge fallen weg.
+const txt = (v, max = 300) => typeof v === "string" ? v.slice(0, max) : "";
+const num = v => typeof v === "number" && Number.isFinite(v) ? v : null;
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const SAFE_TAG = /^[a-zäöü-]{1,30}$/;
+function cleanData(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.slice(0, 5000).map(b => {
+    const lat = num(b?.location?.lat), lng = num(b?.location?.lng);
+    if (lat == null || lng == null || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+    return {
+      id: txt(b.id, 100), name: txt(b.name, 120), category: CATS[b.category] ? b.category : "restaurant",
+      openingHours: txt(b.openingHours, 120),
+      location: {lat, lng, address: txt(b.location.address, 160)},
+      menus: (Array.isArray(b.menus) ? b.menus : []).filter(m => ISO_DAY.test(m?.date)).slice(0, 31).map(m => ({
+        date: m.date,
+        items: (Array.isArray(m.items) ? m.items : []).slice(0, 50).map(i => ({
+          title: txt(i?.title, 200), description: txt(i?.description, 500), priceChf: num(i?.priceChf),
+          tags: (Array.isArray(i?.tags) ? i.tags : []).filter(t => typeof t === "string" && SAFE_TAG.test(t)).slice(0, 10)
+        })).filter(i => i.title)
+      }))
+    };
+  }).filter(Boolean);
+}
+const data = cleanData(window.LUNCH_DATA);
 const state = {pos:DEFAULT_POS, radius:2, day:null, cats:new Set(), tags:new Set(), view:"map"};
 const $ = s => document.querySelector(s);
-const chf = p => p==null ? "" : p.toFixed(2);
+const chf = p => typeof p==="number" ? p.toFixed(2) : "";
 const distTxt = d => d<1 ? Math.round(d*1000)+" m" : d.toFixed(1)+" km";
 const walkMin = d => Math.max(1, Math.round(d*1000/80)); // ~80 m pro Minute
 const catImg = c => T.img.cats[c] || T.img.cats.restaurant;
@@ -22,7 +50,7 @@ const todayIso=new Date().toISOString().slice(0,10);
 state.day = days.includes(todayIso) ? todayIso : days[0];
 function renderDays(){
   $("#days").innerHTML=days.map(d=>{const dt=new Date(d+"T12:00");
-    return `<button class="day ${d===state.day?"on":""}" data-d="${d}"><small>${d===todayIso?"Heute":dt.toLocaleDateString("de-CH",{weekday:"short"})}</small><b>${dt.getDate()}.${dt.getMonth()+1}.</b></button>`}).join("");
+    return `<button class="day ${d===state.day?"on":""}" data-d="${esc(d)}"><small>${d===todayIso?"Heute":dt.toLocaleDateString("de-CH",{weekday:"short"})}</small><b>${dt.getDate()}.${dt.getMonth()+1}.</b></button>`}).join("");
 }
 $("#days").onclick=e=>{const b=e.target.closest(".day");if(!b)return;state.day=b.dataset.d;renderDays();render();};
 renderDays();

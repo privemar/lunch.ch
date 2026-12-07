@@ -1,0 +1,6 @@
+# Feste Versionen (Stand 2026-12-07). Dependabot meldet neue Versionen und Sicherheitslücken automatisch.
+pdfplumber==0.11.11
+pdfminer.six==20260107
+requests==2.34.2
+beautifulsoup4==4.15.0
+reportlab==5.1.3

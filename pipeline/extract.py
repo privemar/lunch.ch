@@ -7,8 +7,15 @@ Stufe 2 (Skizze): Wenn die Konfidenz tief ist (z.B. eingescannte PDFs, freie Lay
   Danach: Menü kommt in eine Prüf-Warteschlange statt direkt online.
 """
 import datetime as dt
+import os
 import re
+import unicodedata
 import pdfplumber
+
+# Sicherheitsgrenzen gegen präparierte oder riesige PDFs
+MAX_FILE_BYTES = 15 * 1024 * 1024
+MAX_PAGES = 10
+MAX_TEXT_CHARS = 200_000
 
 DAY_NAMES = {"montag": 0, "dienstag": 1, "mittwoch": 2, "donnerstag": 3, "freitag": 4, "samstag": 5, "sonntag": 6,
              "mo": 0, "di": 1, "mi": 2, "do": 3, "fr": 4, "sa": 5, "so": 6}
@@ -30,6 +37,12 @@ TAG_KEYWORDS = {
     "salat": ["salat", "salad"],
     "dessert": ["dessert", "kuchen", "torte", "apfelwähe"],
 }
+
+
+def clean_text(s: str, max_len: int) -> str:
+    """Steuerzeichen und unsichtbare Zeichen entfernen, Leerraum vereinheitlichen, Länge begrenzen."""
+    s = "".join(ch for ch in s if unicodedata.category(ch)[0] != "C" or ch in "\n\t")
+    return re.sub(r"\s+", " ", s).strip()[:max_len]
 
 
 def detect_tags(text: str) -> list[str]:
@@ -85,12 +98,14 @@ def parse_text(text: str, ref: dt.date | None = None) -> tuple[list[dict], float
             price = float(f"{pm.group(1)}.{pm.group(2) or '00'}")
             body = FILLER_RE.sub("", rest[:pm.start()]).strip(" .-–")
             title, desc = _split_title(body)
-            item = {"title": title.strip(), "description": desc.strip(), "priceChf": price, "tags": []}
+            if not 0 < price < 1000:
+                continue   # unplausibler Preis
+            item = {"title": clean_text(title, 200), "description": clean_text(desc, 500), "priceChf": price, "tags": []}
             menus.setdefault(current_date.isoformat(), []).append(item)
             last_item = item
         elif last_item and not SKIP_RE.search(rest) and len(rest) < 80:
             # Folgezeile = Beschreibung / Hinweis zum letzten Gericht
-            last_item["description"] = (last_item["description"] + " " + rest).strip()
+            last_item["description"] = clean_text(last_item["description"] + " " + rest, 500)
         elif SKIP_RE.search(rest):
             last_item = None
     for items in menus.values():
@@ -108,8 +123,16 @@ def parse_text(text: str, ref: dt.date | None = None) -> tuple[list[dict], float
 
 
 def extract_pdf(path: str, ref: dt.date | None = None) -> tuple[list[dict], float, str]:
-    with pdfplumber.open(path) as pdf:
-        text = "\n".join(page.extract_text() or "" for page in pdf.pages)
+    if os.path.getsize(path) > MAX_FILE_BYTES:
+        return [], 0.0, ""
+    try:
+        with pdfplumber.open(path) as pdf:
+            if len(pdf.pages) > MAX_PAGES:
+                return [], 0.0, ""   # Menükarten haben wenige Seiten; alles darüber → manuell prüfen
+            text = "\n".join(page.extract_text() or "" for page in pdf.pages)[:MAX_TEXT_CHARS]
+    except Exception as e:   # defekte/präparierte PDFs dürfen die Pipeline nicht stoppen
+        print(f"  PDF nicht lesbar: {type(e).__name__}")
+        return [], 0.0, ""
     if len(text.strip()) < 30:
         # Vermutlich ein Scan → Stufe 2 (OCR / LLM) nötig
         return [], 0.0, text

@@ -9,7 +9,7 @@ cd pipeline && python3 gen_sample_pdfs.py && python3 run.py   # Beispiel-PDFs er
 cd ../web && python3 -m http.server 8000                      # dann http://localhost:8000 öffnen
 ```
 `web/index.html` lässt sich auch direkt per Doppelklick öffnen (Standortabfrage braucht aber http/https).
-Benötigt: Python 3.10+, `pip install pdfplumber requests beautifulsoup4 reportlab`.
+Benötigt: Python 3.10+, `pip install -r pipeline/requirements.txt`. Sicherheit: siehe [SECURITY.md](SECURITY.md).
 
 ## Aufbau
 | Teil | Datei | Was es macht |
@@ -42,7 +42,7 @@ Empfehlung: Betriebe vorab informieren/Opt-in einholen und Opt-out anbieten – 
 
 Bei jedem Push auf `main` veröffentlicht `.github/workflows/pages.yml` die Seite:
 `web/` wird zur Startseite, die Designvorschläge liegen unter `/design-vorschlaege/`.
-Fehlende Bilder holt der Workflow einmalig ins Repo (`web/img/`, `design-vorschlaege/shared/img/`).
+Die Bilder liegen im Repo (`web/img/`, `design-vorschlaege/shared/img/`), die Schriften in `web/fonts/`.
 Einmalig nötig: unter *Settings → Pages → Source* „GitHub Actions“ wählen.
 
 Live: https://privemar.github.io/lunch.ch/
