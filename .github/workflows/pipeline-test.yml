@@ -24,4 +24,4 @@ jobs:
       - name: Tests
         run: cd pipeline && ../.venv/bin/python -m unittest discover -v tests
       - name: Echte Menüs holen (Probe, wird nicht veröffentlicht)
-        run: cd pipeline && LUNCH_TEXT_DUMP=fleischli-oerlikon ../.venv/bin/python run.py --online
+        run: cd pipeline && ../.venv/bin/python run.py --online
