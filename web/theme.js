@@ -2,12 +2,12 @@
 // Alle Texte aus den Menüdaten werden mit esc() abgesichert, bevor sie ins HTML kommen (Schutz vor XSS).
 const CDN="img/";
 window.THEME={
-  img:{hero:CDN+"hf_20261126_061508_60cdfb5e-d4b4-4d57-a7ed-fed700d24efb.png",
-    cats:{restaurant:CDN+"hf_20261126_061507_9c0b1e5d-13a5-488b-a078-4ede4e22a809.png",
-      baeckerei:CDN+"hf_20261126_061510_2d7d72a6-5ed2-44d5-91f9-2960a205ed38.png",
-      konditorei:CDN+"hf_20261126_061507_45d20aa6-59e9-4d2b-af2d-5dfd227383ab.png",
-      metzgerei:CDN+"hf_20261126_061507_c7694217-e8dc-40d3-a13b-999204211645.png",
-      cafe:CDN+"hf_20261126_061508_a5b52b3f-4202-4add-a42b-266914297754.png"}},
+  img:{hero:CDN+"hero.jpg",
+    cats:{restaurant:CDN+"restaurant.jpg",
+      baeckerei:CDN+"baeckerei.jpg",
+      konditorei:CDN+"konditorei.jpg",
+      metzgerei:CDN+"metzgerei.jpg",
+      cafe:CDN+"cafe.jpg"}},
   ringColor:"#b5121b",
   tiles:"https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png",
   empty:"Heute ist die Küche hier leider zu. Umkreis vergrössern oder Filter lockern.",
