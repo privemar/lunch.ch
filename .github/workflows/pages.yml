@@ -1,0 +1,67 @@
+name: Website veröffentlichen (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Einmalig: Higgsfield-Bilder, die noch fehlen, ins Repo holen
+      - name: Fehlende Bilder herunterladen
+        run: |
+          CDN="https://d8j0ntlcm91z4.cloudfront.net/user_3JnyFceKR5eQMKeXuJC9acrA70i"
+          fetch() { # $1 = Zielordner, Rest = HTML-Dateien
+            dir="$1"; shift
+            mkdir -p "$dir"
+            for f in $(grep -ohE 'hf_[0-9a-f_-]+\.png' "$@" | sort -u); do
+              [ -f "$dir/$f" ] || curl -fsSL --retry 3 -o "$dir/$f" "$CDN/$f"
+            done
+          }
+          fetch web/img web/index.html
+          fetch design-vorschlaege/shared/img design-vorschlaege/*/index.html
+
+      - name: Neue Bilder committen
+        run: |
+          git add web/img design-vorschlaege/shared/img
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Bilder lokal ablegen (statt externer Links)"
+            git push
+          fi
+
+      - name: Seite zusammenstellen
+        run: |
+          mkdir -p _site
+          cp -r web/. _site/
+          cp -r design-vorschlaege _site/design-vorschlaege
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

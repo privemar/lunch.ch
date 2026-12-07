@@ -37,3 +37,12 @@ im Schema liefert, danach manuelle Prüfung.
 ## Rechtliches / Fairness beim Scraping
 robots.txt wird immer geprüft; wo nicht erreichbar, wird nicht gescrapt. Nutzungsbedingungen beachten.
 Empfehlung: Betriebe vorab informieren/Opt-in einholen und Opt-out anbieten – das ist zugleich der Einstieg in den Self-Service.
+
+## Online-Version (GitHub Pages)
+
+Bei jedem Push auf `main` veröffentlicht `.github/workflows/pages.yml` die Seite:
+`web/` wird zur Startseite, die Designvorschläge liegen unter `/design-vorschlaege/`.
+Fehlende Bilder holt der Workflow einmalig ins Repo (`web/img/`, `design-vorschlaege/shared/img/`).
+Einmalig nötig: unter *Settings → Pages → Source* „GitHub Actions“ wählen.
+
+Live: https://privemar.github.io/lunch.ch/
