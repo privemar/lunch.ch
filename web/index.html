@@ -50,8 +50,12 @@
   </main>
 </section>
 
-<footer><div class="gingham band"></div><p>Prototyp · Bilder generiert mit Higgsfield · Betriebe und Menüs sind fiktive Beispieldaten · Kartendaten © OpenStreetMap-Mitwirkende, © CARTO</p></footer>
+<footer><div class="gingham band"></div><p>Prototyp · Bilder generiert mit Higgsfield · Mit «Beispiel» markierte Betriebe sind erfunden; echte Menüs stammen von den Webseiten der Betriebe · Kartendaten © OpenStreetMap-Mitwirkende, © CARTO</p></footer>
 
+<dialog id="week" class="week" aria-labelledby="weekTitle">
+  <button class="week-close" aria-label="Wochenplan schliessen">×</button>
+  <div id="weekBody"></div>
+</dialog>
 <script src="theme.js"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="data/businesses.js"></script>

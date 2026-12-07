@@ -149,3 +149,28 @@ def download_pdf(url: str, cache_dir: Path, etag: str | None = None) -> tuple[Pa
     path = cache_dir / f"{sha[:16]}.pdf"   # Dateiname aus Prüfsumme, nie aus der URL
     path.write_bytes(content)
     return path, sha, r.headers.get("ETag")
+
+
+MAX_IMG_BYTES = 2 * 1024 * 1024
+IMG_TYPES = {b"\x89PNG\r\n\x1a\n": "png", b"\xff\xd8\xff": "jpg", b"RIFF": "webp"}
+
+
+def download_logo(url: str, dest_dir: Path, name: str) -> Path | None:
+    """Lädt ein Logo (PNG/JPEG/WebP, max. 2 MB) mit denselben Regeln wie die PDFs.
+    Der Dateiname kommt aus der Betriebs-ID, nie aus der URL; der Typ wird am Inhalt erkannt."""
+    r = polite_get(url)
+    if not r or r.status_code != 200:
+        return None
+    content = _read_limited(r, MAX_IMG_BYTES)
+    if not content:
+        return None
+    ext = next((e for magic, e in IMG_TYPES.items() if content.startswith(magic)), None)
+    if ext == "webp" and content[8:12] != b"WEBP":
+        ext = None
+    if not ext:
+        print(f"  Logo ist kein PNG/JPEG/WebP, übersprungen: {url}")
+        return None
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    path = dest_dir / f"{name}.{ext}"
+    path.write_bytes(content)
+    return path
