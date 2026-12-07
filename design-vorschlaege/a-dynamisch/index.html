@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunch.ch – Was gibt's heute zum Zmittag?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#"><span class="logo">L</span>Lunch<span>.ch</span></a>
+  <nav><a href="#finder">Menüs</a><a href="#">Für Betriebe</a></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-inner">
+    <p class="kicker"><span class="live"></span> Heute frisch: <b id="count">0</b> Gerichte · <b id="countBiz">0</b> Betriebe</p>
+    <h1>Was gibt's heute zum <span class="rotator"><span>Zmittag?</span><span>Suppe?</span><span>Wähe?</span><span>Dessert?</span><span>Zmittag?</span></span></h1>
+    <p class="lead">Alle Mittagsmenüs von Restaurants, Bäckereien und Konditoreien in deiner Nähe. Ein Format, ein Blick.</p>
+    <div class="cta-row">
+      <button id="locate" class="cta"><span class="dot"></span>Menüs in meiner Nähe</button>
+      <span id="locStatus" class="loc">Zürich HB</span>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#finder" aria-label="Zu den Menüs">↓</a>
+</section>
+
+<section id="finder" class="finder">
+  <div class="bar">
+    <div class="days" id="days"></div>
+    <div class="radius"><label for="radius">Umkreis</label><input type="range" id="radius" min="0.5" max="10" step="0.5" value="2"><b id="radiusVal">2 km</b></div>
+    <div class="tabs"><button class="tab active" data-view="map">Karte</button><button class="tab" data-view="list">Liste</button></div>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="chips" id="tags"></div>
+  <main id="main" class="view-map">
+    <div id="map"></div>
+    <div id="list"></div>
+  </main>
+</section>
+
+<footer>Prototyp · Designvorschlag A „dynamisch“ · Bilder generiert mit Higgsfield · Betriebe und Menüs sind fiktive Beispieldaten · Kartendaten © OpenStreetMap-Mitwirkende, © CARTO</footer>
+
+<script>
+const CDN="https://d8j0ntlcm91z4.cloudfront.net/user_3JnyFceKR5eQMKeXuJC9acrA70i/";
+window.THEME={
+  img:{hero:CDN+"hf_20261126_061423_c1396ce1-1622-4675-a284-d675eb3d464d.png",
+    cats:{restaurant:CDN+"hf_20261126_061422_dd6b9650-b295-4bb7-83b2-d2e7e6fd020c.png",
+      baeckerei:CDN+"hf_20261126_061424_812485a3-377e-454b-928e-263d29bcc2d3.png",
+      konditorei:CDN+"hf_20261126_061422_94fed460-f4af-46d9-b5f7-17310791cc27.png",
+      metzgerei:CDN+"hf_20261126_061423_83352279-3075-4ae5-8473-c238bc8fe8c7.png",
+      cafe:CDN+"hf_20261126_061421_18b1142e-3179-44f8-9614-055701285b78.png",
+      takeaway:CDN+"hf_20261126_061422_94ae5bd7-05eb-4b25-88aa-c68f533a853d.png"}},
+  ringColor:"#ff5a1f",
+  markerHtml:(b,i)=>`<div class="pin" style="animation-delay:${i*70}ms"><span style="background-image:url('${catImg(b.category)}')"></span></div>`,
+  popup:b=>`<div class="pop"><b>${b.name}</b><small>${CATS[b.category]} · ${distTxt(b.dist)} · ${walkMin(b.dist)} Min. zu Fuss</small>
+    ${b.items.map(i=>`<div class="pd"><span>${i.title}</span><em>${chf(i.priceChf)}</em></div>`).join("")}</div>`,
+  card:(b,i)=>`<article class="card" data-id="${b.id}" style="animation-delay:${i*60}ms">
+    <div class="card-img" style="background-image:url('${catImg(b.category)}')"><span class="walk">🚶 ${walkMin(b.dist)} Min.</span></div>
+    <div class="card-body">
+      <div class="card-head"><h3>${b.name}</h3><span class="cat-label c-${b.category}">${CATS[b.category]}</span></div>
+      <p class="meta">${b.location.address} · ${distTxt(b.dist)} · ${b.openingHours||""}</p>
+      ${b.items.map(it=>`<div class="dish"><div><div class="dt">${it.title}</div>${it.description?`<div class="dd">${it.description}</div>`:""}
+        <div class="tags">${it.tags.map(t=>`<span class="tag t-${t}">${t}</span>`).join("")}</div></div>
+        <div class="price"><small>CHF</small>${chf(it.priceChf)}</div></div>`).join("")}
+    </div></article>`
+};
+document.querySelector(".hero-img").style.backgroundImage=`url('${THEME.img.hero}')`;
+</script>
+<script src="../shared/vendor/leaflet/leaflet.js"></script>
+<script src="../shared/data/businesses.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+// sticky-Leiste bekommt Schatten, sobald sie klebt
+const bar=document.querySelector(".bar");
+new IntersectionObserver(([e])=>bar.classList.toggle("stuck",e.intersectionRatio<1),{threshold:[1],rootMargin:"-1px 0px 0px 0px"}).observe(bar);
+</script>
+</body>
+</html>

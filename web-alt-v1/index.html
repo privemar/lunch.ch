@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunch.ch – Mittagsmenüs in deiner Nähe</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">🍽️ <b>Lunch</b>.ch</div>
+  <button id="locate" class="primary">📍 Meinen Standort verwenden</button>
+  <span id="locStatus" class="muted">Standort: Zürich HB (Standard)</span>
+</header>
+<section class="filters">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-view="map" class="tab active">🗺️ Karte</button>
+    <button role="tab" data-view="list" class="tab">📋 Liste</button>
+  </div>
+  <label>Umkreis
+    <select id="radius"><option value="1">1 km</option><option value="2" selected>2 km</option><option value="5">5 km</option><option value="50">alle</option></select>
+  </label>
+  <label>Tag <select id="day"></select></label>
+  <div class="chips" id="cats"></div>
+  <div class="chips" id="tags"></div>
+</section>
+<main id="main" class="view-map">
+  <div id="map"></div>
+  <div id="list"></div>
+</main>
+<footer class="muted">Prototyp · Alle Betriebe und Menüs sind fiktive Beispieldaten · Kartendaten © OpenStreetMap-Mitwirkende</footer>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data/businesses.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

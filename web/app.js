@@ -1,0 +1,106 @@
+// Gemeinsame Logik für beide Designvorschläge (Daten, Filter, Karte).
+// Jedes Design liefert window.THEME = {img:{hero, cats:{...}}, card(b), markerHtml(b), popup(b), ringColor}
+const CATS = {restaurant:"Restaurant", baeckerei:"Bäckerei", konditorei:"Konditorei", metzgerei:"Metzgerei", cafe:"Café", takeaway:"Take-away"};
+const ICON = {restaurant:"🍴", baeckerei:"🥖", konditorei:"🍰", metzgerei:"🥩", cafe:"☕", takeaway:"🥡"};
+const TAGS = ["vegetarisch","vegan","glutenfrei","fleisch","fisch","suppe","salat"];
+const DEFAULT_POS = {lat:47.3779, lng:8.5403}; // Zürich HB
+const T = window.THEME;
+const data = window.LUNCH_DATA || [];
+const state = {pos:DEFAULT_POS, radius:2, day:null, cats:new Set(), tags:new Set(), view:"map"};
+const $ = s => document.querySelector(s);
+const chf = p => p==null ? "" : p.toFixed(2);
+const distTxt = d => d<1 ? Math.round(d*1000)+" m" : d.toFixed(1)+" km";
+const walkMin = d => Math.max(1, Math.round(d*1000/80)); // ~80 m pro Minute
+const catImg = c => T.img.cats[c] || T.img.cats.restaurant;
+
+function km(a,b){const R=6371,r=x=>x*Math.PI/180,dLa=r(b.lat-a.lat),dLo=r(b.lng-a.lng);
+  const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+
+// Tage als Pillen
+const days=[...new Set(data.flatMap(b=>b.menus.map(m=>m.date)))].sort();
+const todayIso=new Date().toISOString().slice(0,10);
+state.day = days.includes(todayIso) ? todayIso : days[0];
+function renderDays(){
+  $("#days").innerHTML=days.map(d=>{const dt=new Date(d+"T12:00");
+    return `<button class="day ${d===state.day?"on":""}" data-d="${d}"><small>${d===todayIso?"Heute":dt.toLocaleDateString("de-CH",{weekday:"short"})}</small><b>${dt.getDate()}.${dt.getMonth()+1}.</b></button>`}).join("");
+}
+$("#days").onclick=e=>{const b=e.target.closest(".day");if(!b)return;state.day=b.dataset.d;renderDays();render();};
+renderDays();
+
+$("#radius").oninput=e=>{state.radius=+e.target.value;$("#radiusVal").textContent=state.radius>=10?"alle":state.radius+" km";render(true);};
+
+// Kategorien als Bildkacheln
+$("#cats").innerHTML=Object.keys(CATS).filter(c=>data.some(b=>b.category===c)).map(c=>
+  `<button class="cat" data-k="${c}"><span class="cat-img" style="background-image:url('${catImg(c)}')"></span><span>${CATS[c]}</span></button>`).join("");
+$("#cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;const k=b.dataset.k;
+  state.cats.has(k)?state.cats.delete(k):state.cats.add(k);b.classList.toggle("on");render();};
+$("#tags").innerHTML=TAGS.map(k=>`<button class="chip" data-k="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join("");
+$("#tags").onclick=e=>{const k=e.target.dataset.k;if(!k)return;state.tags.has(k)?state.tags.delete(k):state.tags.add(k);e.target.classList.toggle("on");render();};
+
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));
+  state.view=t.dataset.view;$("#main").className="view-"+state.view;
+  if(state.view==="map")setTimeout(()=>map.invalidateSize(),0);
+});
+
+// Karte
+const map=L.map("map",{zoomControl:false,scrollWheelZoom:false}).setView([state.pos.lat,state.pos.lng],14);
+L.control.zoom({position:"bottomright"}).addTo(map);
+L.tileLayer(T.tiles||"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+  {maxZoom:19,attribution:"© OpenStreetMap-Mitwirkende © CARTO"}).addTo(map);
+const markers=L.layerGroup().addTo(map);
+const markerById={};
+let meMarker=null,ring=null;
+
+function visible(){
+  return data.map(b=>{
+    const dist=km(state.pos,b.location);
+    const menu=b.menus.find(m=>m.date===state.day);
+    let items=menu?menu.items:[];
+    if(state.tags.size)items=items.filter(i=>[...state.tags].every(t=>i.tags.includes(t)||(t==="vegetarisch"&&i.tags.includes("vegan"))));
+    return {...b,dist,items};
+  }).filter(b=>(state.radius>=10||b.dist<=state.radius) && (!state.cats.size||state.cats.has(b.category)) && b.items.length)
+    .sort((a,b)=>a.dist-b.dist);
+}
+
+function countUp(el,to){const from=+el.textContent||0,t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/500);el.textContent=Math.round(from+(to-from)*(1-(1-p)**3));if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
+
+function render(fit){
+  const list=visible();
+  markers.clearLayers();
+  list.forEach((b,i)=>{
+    const icon=L.divIcon({className:"pin-wrap",html:T.markerHtml(b,i),iconSize:[48,56],iconAnchor:[24,52],popupAnchor:[0,-48]});
+    markerById[b.id]=L.marker([b.location.lat,b.location.lng],{icon}).addTo(markers).bindPopup(T.popup(b),{maxWidth:300});
+  });
+  if(ring)ring.remove();
+  if(state.radius<10){
+    ring=L.circle([state.pos.lat,state.pos.lng],{radius:state.radius*1000,color:T.ringColor,weight:2,dashArray:"6 8",fillColor:T.ringColor,fillOpacity:.06}).addTo(map);
+    if(fit)map.flyToBounds(ring.getBounds(),{duration:.8});
+  }
+  const dishes=list.reduce((n,b)=>n+b.items.length,0);
+  countUp($("#count"),dishes);countUp($("#countBiz"),list.length);
+  $("#list").innerHTML=list.length?list.map((b,i)=>T.card(b,i)).join("")
+    :`<div class="empty">${T.empty||"Keine Mittagsmenüs im gewählten Umkreis. Umkreis vergrössern oder Filter lockern."}</div>`;
+}
+// Klick auf Karte in Liste -> Marker zeigen
+$("#list").addEventListener("click",e=>{const c=e.target.closest("[data-id]");if(!c||e.target.closest("a"))return;
+  const m=markerById[c.dataset.id];if(!m)return;
+  if(state.view!=="map"&&innerWidth<1000)document.querySelector('.tab[data-view="map"]').click();
+  map.flyTo(m.getLatLng(),16,{duration:.7});setTimeout(()=>m.openPopup(),700);});
+
+function setPos(lat,lng,label){
+  state.pos={lat,lng};
+  if(meMarker)meMarker.remove();
+  meMarker=L.marker([lat,lng],{icon:L.divIcon({className:"",html:'<div class="me"><span></span></div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map).bindTooltip("Du bist hier");
+  $("#locStatus").textContent=label;
+  render(true);
+}
+$("#locate").onclick=()=>{
+  if(!navigator.geolocation){$("#locStatus").textContent="Standort wird vom Browser nicht unterstützt";return;}
+  $("#locStatus").textContent="Standort wird ermittelt …";$("#locate").classList.add("busy");
+  navigator.geolocation.getCurrentPosition(p=>{$("#locate").classList.remove("busy");setPos(p.coords.latitude,p.coords.longitude,"Dein Standort");
+      document.getElementById("finder").scrollIntoView({behavior:"smooth"});},
+    ()=>{$("#locate").classList.remove("busy");$("#locStatus").textContent="Standort nicht freigegeben – zeige Zürich HB";},{enableHighAccuracy:true,timeout:10000});
+};
+setPos(DEFAULT_POS.lat,DEFAULT_POS.lng,"Zürich HB");

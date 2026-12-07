@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunch.ch – Zmittag wie früher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lora:ital,wght@0,400;0,600;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="gingham band"></div>
+<header class="sign">
+  <div class="sign-inner">
+    <small>— seit heute —</small>
+    <a href="#" class="brand">Lunch<span>.ch</span></a>
+    <small>Der Wegweiser zum Zmittag</small>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hand">Grüezi mitenand!</p>
+    <h1>Was steht heute<br><em>auf der Tafel?</em></h1>
+    <p class="lead">Die Tagesmenüs der Beizen, Bäckereien und Konditoreien in deiner Nähe, schön ordentlich auf einer Karte, wie bei der Wirtin.</p>
+    <div class="cta-row">
+      <button id="locate" class="stamp">Zeig mir, was es<br>in der Nähe gibt</button>
+      <p class="loc-note">Standort: <span id="locStatus">Zürich HB</span><br><span class="hand small">heute <b id="count">0</b> Gerichte bei <b id="countBiz">0</b> Betrieben</span></p>
+    </div>
+  </div>
+  <figure class="photo"><div class="photo-img"></div><figcaption>Tagesteller, frisch aus der Küche</figcaption></figure>
+</section>
+
+<div class="divider"><span>❦</span></div>
+
+<section id="finder" class="finder">
+  <h2>Die Menükarte</h2>
+  <div class="bar">
+    <div class="days" id="days"></div>
+    <div class="radius"><label for="radius">Umkreis</label><input type="range" id="radius" min="0.5" max="10" step="0.5" value="2"><b id="radiusVal">2 km</b></div>
+    <div class="tabs"><button class="tab active" data-view="map">Karte</button><button class="tab" data-view="list">Liste</button></div>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="chips" id="tags"></div>
+  <main id="main" class="view-map">
+    <div class="map-frame gingham"><div id="map"></div></div>
+    <div id="list"></div>
+  </main>
+</section>
+
+<footer><div class="gingham band"></div><p>Prototyp · Bilder generiert mit Higgsfield · Betriebe und Menüs sind fiktive Beispieldaten · Kartendaten © OpenStreetMap-Mitwirkende, © CARTO</p></footer>
+
+<script>
+const CDN="https://d8j0ntlcm91z4.cloudfront.net/user_3JnyFceKR5eQMKeXuJC9acrA70i/";
+window.THEME={
+  img:{hero:CDN+"hf_20261126_061508_60cdfb5e-d4b4-4d57-a7ed-fed700d24efb.png",
+    cats:{restaurant:CDN+"hf_20261126_061507_9c0b1e5d-13a5-488b-a078-4ede4e22a809.png",
+      baeckerei:CDN+"hf_20261126_061510_2d7d72a6-5ed2-44d5-91f9-2960a205ed38.png",
+      konditorei:CDN+"hf_20261126_061507_45d20aa6-59e9-4d2b-af2d-5dfd227383ab.png",
+      metzgerei:CDN+"hf_20261126_061507_c7694217-e8dc-40d3-a13b-999204211645.png",
+      cafe:CDN+"hf_20261126_061508_a5b52b3f-4202-4add-a42b-266914297754.png"}},
+  ringColor:"#b5121b",
+  tiles:"https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png",
+  empty:"Heute ist die Küche hier leider zu. Umkreis vergrössern oder Filter lockern.",
+  markerHtml:(b,i)=>`<div class="pin" style="animation-delay:${i*90}ms"><span style="background-image:url('${catImg(b.category)}')"></span></div>`,
+  popup:b=>`<div class="pop"><b>${b.name}</b><small>${CATS[b.category]} · ${distTxt(b.dist)} · ${walkMin(b.dist)} Min. zu Fuss</small>
+    ${b.items.map(i=>`<div class="pd"><span>${i.title}</span><i></i><em>Fr. ${chf(i.priceChf)}</em></div>`).join("")}</div>`,
+  card:(b,i)=>`<article class="card" data-id="${b.id}" style="animation-delay:${i*80}ms;--tilt:${(i%2?1:-1)*0.6}deg">
+    <div class="medal" style="background-image:url('${catImg(b.category)}')"></div>
+    <p class="cat-label">${CATS[b.category]}</p>
+    <h3>${b.name}</h3>
+    <p class="meta">${b.location.address} · ${distTxt(b.dist)} (${walkMin(b.dist)} Min. zu Fuss)<br>${b.openingHours||""}</p>
+    <div class="orn">~ ❦ ~</div>
+    ${b.items.map(it=>`<div class="dish"><div class="line"><span class="dt">${it.title}</span><i></i><span class="price">Fr. ${chf(it.priceChf)}</span></div>
+      ${it.description?`<div class="dd">${it.description}</div>`:""}
+      ${it.tags.length?`<div class="tags">${it.tags.map(t=>`<span class="tag t-${t}">${t}</span>`).join(" · ")}</div>`:""}</div>`).join("")}
+  </article>`
+};
+document.querySelector(".photo-img").style.backgroundImage=`url('${THEME.img.hero}')`;
+</script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data/businesses.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
