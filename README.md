@@ -55,5 +55,7 @@ Wochen werden ausgeblendet. Manuell auslösen: *Actions → Website veröffentli
 Hinweis: GitHub pausiert Zeitpläne in Repos ohne Aktivität während 60 Tagen; dann im Actions-Tab wieder aktivieren.
 
 **Neuen Betrieb hinzufügen:** Eintrag in `pipeline/sources.json` mit `menu_page` (Seite mit dem PDF-Link),
-Adresse und Koordinaten (z.B. von map.geo.admin.ch). Bei Pull Requests prüft
+Adresse und Koordinaten (z.B. von map.geo.admin.ch). **Logo** (mit Einverständnis des Betriebs):
+entweder Datei als `web/img/logos/<id>.png` (oder .jpg/.webp) ablegen, oder `logo_url` angeben – dann wird es
+beim Veröffentlichen geladen, sofern robots.txt das erlaubt. Bei Pull Requests prüft
 `.github/workflows/pipeline-test.yml` die Auslese mit dem echten PDF und zeigt das Ergebnis als Hinweis an.
