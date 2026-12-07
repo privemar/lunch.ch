@@ -27,7 +27,7 @@ function cleanData(raw) {
       openingHours: txt(b.openingHours, 120), phone: txt(b.phone, 40), demo: b.demo === true,
       // Link zum Original-Menü nur, wenn es eine echte https-Adresse ist (keine javascript:-Links o.ä.)
       menuUrl: /^https:\/\/[^\s"'<>]+$/.test(b?.source?.url || "") ? b.source.url.slice(0, 500) : "",
-      location: {lat, lng, address: txt(b.location.address, 160)},
+      location: {lat, lng, address: txt(b.location.address, 160), zip: txt(b.location.zip, 10), city: txt(b.location.city, 60)},
       menus: (Array.isArray(b.menus) ? b.menus : []).filter(m => ISO_DAY.test(m?.date)).slice(0, 31).map(m => ({
         date: m.date,
         items: (Array.isArray(m.items) ? m.items : []).slice(0, 50).map(i => ({
@@ -44,6 +44,12 @@ const $ = s => document.querySelector(s);
 const chf = p => typeof p==="number" ? p.toFixed(2) : "";
 const distTxt = d => d<1 ? Math.round(d*1000)+" m" : d.toFixed(1)+" km";
 const walkMin = d => Math.max(1, Math.round(d*1000/80)); // ~80 m pro Minute
+// Adresse öffnet die Route in der Karten-App (Apple-Geräte: Apple Karten, sonst Google Maps)
+const isApple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+const routeUrl=b=>isApple?`https://maps.apple.com/?daddr=${b.location.lat},${b.location.lng}&dirflg=w`
+  :`https://www.google.com/maps/dir/?api=1&destination=${b.location.lat},${b.location.lng}&travelmode=walking`;
+// Telefonnummer als tel:-Link (nur Ziffern und +)
+const telUrl=p=>"tel:"+String(p).replace(/[^\d+]/g,"");
 const catImg = c => T.img.cats[c] || T.img.cats.restaurant;
 const bizImg = b => b.logo || catImg(b.category);   // Logo des Betriebs, sonst Kategorie-Bild
 
@@ -231,7 +237,7 @@ function openWeek(id){
   $("#weekBody").innerHTML=`<div class="medal ${b.logo?"logo":""}" style="background-image:url('${bizImg(b)}')"></div>
     <p class="cat-label">${esc(CATS[b.category])}${b.demo?' <span class="demo">Beispiel</span>':""}</p>
     <h3 id="weekTitle">${esc(b.name)}</h3>
-    <p class="meta">${esc(b.location.address)}${b.openingHours?" · "+esc(b.openingHours):""}${b.phone?" · Tel. "+esc(b.phone):""}</p>
+    ${T.contact(b)}
     <h4 class="week-h">Wochenplan</h4>
     ${menus.length?menus.map(m=>`<section class="wday ${m.date===todayIso?"today":""} ${m.date<todayIso?"past":""}">
       <h5>${esc(dayLabel(m.date))}</h5>${m.items.map(it=>T.dish(it)).join("")}</section>`).join("")
