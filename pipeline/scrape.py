@@ -8,6 +8,7 @@ Regeln:
   * Nutzungsbedingungen der Seite respektieren; am besten Einverständnis des Betriebs (Opt-in) einholen.
 """
 import hashlib
+import re
 import ipaddress
 import socket
 import time
@@ -129,7 +130,14 @@ def find_menu_pdfs(page_url: str) -> list[str]:
             continue
         if href.lower().split("?")[0].endswith(".pdf") and any(k in label for k in KEYWORDS):
             links.append(href)
-    return list(dict.fromkeys(links))[:MAX_PDF_LINKS]
+    links = list(dict.fromkeys(links))
+    # Stehen mehrere Wochen-PDFs auf der Seite (z.B. «Menuekarte_KW5026…» und ein altes «…KW3426…»),
+    # kommt das neuste zuerst. Ohne Kalenderwoche im Namen bleibt die Reihenfolge der Seite.
+    def kw(href: str) -> tuple[int, int]:
+        m = re.search(r"KW[_-]?(\d{2})[_-]?(\d{2})(?!\d)", href, re.I)
+        return (int(m.group(2)), int(m.group(1))) if m else (0, 0)
+    links.sort(key=kw, reverse=True)
+    return links[:MAX_PDF_LINKS]
 
 
 def download_pdf(url: str, cache_dir: Path, etag: str | None = None) -> tuple[Path | None, str | None, str | None]:

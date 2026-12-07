@@ -40,10 +40,11 @@ TAG_KEYWORDS = {
     "vegetarisch": ["vegetarisch", "vegi", "veggie"],
     "glutenfrei": ["glutenfrei"],
     "laktosefrei": ["laktosefrei"],
-    "fisch": ["fisch", "lachs", "egli", "thon", "forelle", "crevetten"],
+    "fisch": ["fisch", "lachs", "salmone", "egli", "thon", "forelle", "crevetten"],
     "fleisch": ["fleisch", "schinken", "poulet", "rind", "schwein", "kalb", "bratwurst", "geschnetzeltes",
                 "hack", "cordon bleu", "cordon-bleu", "brät", "speck", "hamburger", "wurst", "schüblig",
-                "tatar", "bolognese", "roastbeef", "entrecôte", "involtini", "bäckchen", "salami"],
+                "tatar", "bolognese", "roastbeef", "entrecôte", "involtini", "bäckchen", "salami",
+                "kutteln", "lamm", "truten", "gulasch", "voressen"],
     "suppe": ["suppe"],
     "salat": ["salat", "salad"],
     "dessert": ["dessert", "kuchen", "torte", "apfelwähe"],
@@ -178,7 +179,7 @@ def parse_text(text: str, ref: dt.date | None = None) -> tuple[list[dict], float
     return result, confidence
 
 
-def extract_pdf(path: str, ref: dt.date | None = None) -> tuple[list[dict], float, str]:
+def extract_pdf(path: str, ref: dt.date | None = None, layout: str | None = None) -> tuple[list[dict], float, str]:
     if os.path.getsize(path) > MAX_FILE_BYTES:
         return [], 0.0, ""
     try:
@@ -192,8 +193,12 @@ def extract_pdf(path: str, ref: dt.date | None = None) -> tuple[list[dict], floa
     if len(text.strip()) < 30:
         # Vermutlich ein Scan → Stufe 2 (OCR / LLM) nötig
         return [], 0.0, text
-    menus, conf = parse_text(text, ref)
+    parse = LAYOUTS.get(layout or "", parse_text)
+    menus, conf = parse(text, ref)
     return menus, conf, text
+
+
+LAYOUTS = {}   # besondere PDF-Layouts einzelner Betriebe: {"name": funktion(text, ref) -> (menus, konfidenz)}
 
 
 def extract_with_llm(pdf_text_or_images, schema: dict):  # pragma: no cover - Skizze
