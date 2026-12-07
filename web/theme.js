@@ -41,7 +41,6 @@ window.THEME={
     <h3><button class="name-link" data-week="${esc(b.id)}" title="Ganzen Wochenplan ansehen">${esc(b.name)}</button></h3>
     ${THEME.status(b)}
     ${THEME.contact(b)}
-    <div class="orn">~ ❦ ~</div>
     <p class="menu-day">Menü für ${esc(dayLabel(state.day))}</p>
     ${b.items.map(it=>THEME.dish(it)).join("")}
     <button class="week-btn" data-week="${esc(b.id)}">Ganzer Wochenplan ›</button>
