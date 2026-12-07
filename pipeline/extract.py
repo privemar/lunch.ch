@@ -21,9 +21,19 @@ DAY_NAMES = {"montag": 0, "dienstag": 1, "mittwoch": 2, "donnerstag": 3, "freita
              "mo": 0, "di": 1, "mi": 2, "do": 3, "fr": 4, "sa": 5, "so": 6}
 DAY_RE = re.compile(r"^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag|Mo|Di|Mi|Do|Fr|Sa|So)\b[,.:]?\s*"
                     r"(?:(\d{1,2})\.(\d{1,2})\.(\d{2,4})?)?\s*(.*)$", re.I)
-PRICE_RE = re.compile(r"(?:CHF|SFr\.?|Fr\.)?\s*(\d{1,3})(?:[.,](\d{2})|\.–|\.-)\s*$")
+PRICE_RE = re.compile(r"(?:CHF|SFr\.?|Fr\.)?\s*(\d{1,3})(?:[.,](\d{2})|\.\s?[–—-]+)\s*$")
 FILLER_RE = re.compile(r"[\s.·…_]{3,}$")
-SKIP_RE = re.compile(r"preise|mwst|inkl\.|änderungen vorbehalten|guten appetit", re.I)
+SKIP_RE = re.compile(r"preise|mwst|inkl\.|änderungen vorbehalten|guten appetit|wir verwenden|deklaration|"
+                     r"ausnahmen sind|herkunft", re.I)
+# "Täglich erhältlich:" – Gerichte, die jeden Tag der Woche gelten (bis zur ersten Tages-Überschrift)
+DAILY_RE = re.compile(r"^(täglich|jeden tag|die ganze woche|ganze woche)\b", re.I)
+# "Vom 7. bis 11. Dezember 2026" / "7.12.–11.12.2026" → Woche, für die das Menü gilt
+MONTHS = {"januar": 1, "februar": 2, "märz": 3, "maerz": 3, "april": 4, "mai": 5, "juni": 6, "juli": 7,
+          "august": 8, "september": 9, "oktober": 10, "november": 11, "dezember": 12}
+WEEK_RE = re.compile(r"(?:vom\s+)?(\d{1,2})\.\s*(?:(\d{1,2})\.|([a-zäöü]+))?\s*(?:bis|[–—-])\s*(\d{1,2})\.\s*"
+                     r"(?:(\d{1,2})\.|([a-zäöü]+))\s*(\d{4})", re.I)
+# "Tageshit: Warmer Bauernschüblig …" → Bezeichnung wird zur Beschreibung
+LABEL_RE = re.compile(r"^([A-ZÄÖÜ][\wäöüÄÖÜ ]{2,20}):\s+(.+)$")
 
 TAG_KEYWORDS = {
     "vegan": ["vegan"],
@@ -32,7 +42,8 @@ TAG_KEYWORDS = {
     "laktosefrei": ["laktosefrei"],
     "fisch": ["fisch", "lachs", "egli", "thon", "forelle", "crevetten"],
     "fleisch": ["fleisch", "schinken", "poulet", "rind", "schwein", "kalb", "bratwurst", "geschnetzeltes",
-                "hack", "cordon bleu", "brät", "speck", "hamburger"],
+                "hack", "cordon bleu", "cordon-bleu", "brät", "speck", "hamburger", "wurst", "schüblig",
+                "tatar", "bolognese", "roastbeef", "entrecôte", "involtini", "bäckchen", "salami"],
     "suppe": ["suppe"],
     "salat": ["salat", "salad"],
     "dessert": ["dessert", "kuchen", "torte", "apfelwähe"],
@@ -76,38 +87,83 @@ def _split_title(text: str) -> tuple[str, str]:
     return text, ""
 
 
+def week_of(text: str) -> dt.date | None:
+    """Sucht im Kopf des PDFs die Woche ("Vom 7. bis 11. Dezember 2026") und gibt das Startdatum zurück."""
+    for line in text.splitlines()[:15]:
+        m = WEEK_RE.search(line)
+        if not m:
+            continue
+        d1, m1num, m1name, _d2, m2num, m2name, year = m.groups()
+        month2 = int(m2num) if m2num else MONTHS.get((m2name or "").lower())
+        month1 = int(m1num) if m1num else MONTHS.get((m1name or "").lower(), month2)
+        if not month1 or not month2:
+            continue
+        y1 = int(year) - (1 if month1 > month2 else 0)   # z.B. "29. Dezember bis 2. Januar 2027"
+        try:
+            return dt.date(y1, month1, int(d1))
+        except ValueError:
+            continue
+    return None
+
+
 def parse_text(text: str, ref: dt.date | None = None) -> tuple[list[dict], float]:
     ref = ref or dt.date.today()
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    week = week_of(text)
+    if week:
+        ref = week   # Menü gilt für die im PDF genannte Woche, nicht für die aktuelle
     menus: dict[str, list[dict]] = {}
+    daily: list[dict] = []
+    in_daily = False
     current_date = None
     last_item = None
-    lines = [l.strip() for l in text.splitlines() if l.strip()]
     candidate_lines = 0
     for line in lines:
         rest = line
+        if DAILY_RE.match(line) and not current_date:
+            in_daily = True
+            last_item = None
+            continue
         m = DAY_RE.match(line)
         if m:
+            in_daily = False
             current_date = _date_for(DAY_NAMES[m.group(1).lower()], m.group(2), m.group(3), m.group(4), ref)
             rest = m.group(5).strip()
             last_item = None
             if not rest:
                 continue
         pm = PRICE_RE.search(rest)
-        if pm and current_date:
+        if pm and (current_date or in_daily):
             candidate_lines += 1
             price = float(f"{pm.group(1)}.{pm.group(2) or '00'}")
-            body = FILLER_RE.sub("", rest[:pm.start()]).strip(" .-–")
+            body = FILLER_RE.sub("", rest[:pm.start()]).strip(" .-–—")
+            label = ""
+            lm = LABEL_RE.match(body)
+            if lm:
+                label, body = lm.group(1).strip(), lm.group(2).strip()
             title, desc = _split_title(body)
+            if label:
+                desc = f"{label} · {desc}" if desc else label
+            title = title[:1].upper() + title[1:]
             if not 0 < price < 1000:
                 continue   # unplausibler Preis
             item = {"title": clean_text(title, 200), "description": clean_text(desc, 500), "priceChf": price, "tags": []}
-            menus.setdefault(current_date.isoformat(), []).append(item)
+            if in_daily:
+                daily.append(item)
+            else:
+                menus.setdefault(current_date.isoformat(), []).append(item)
             last_item = item
         elif last_item and not SKIP_RE.search(rest) and len(rest) < 80:
             # Folgezeile = Beschreibung / Hinweis zum letzten Gericht
             last_item["description"] = clean_text(last_item["description"] + " " + rest, 500)
         elif SKIP_RE.search(rest):
             last_item = None
+    if daily:
+        days = menus.keys() or [(ref - dt.timedelta(days=ref.weekday()) + dt.timedelta(days=i)).isoformat()
+                                for i in range(5)]
+        for d in list(days):
+            menus.setdefault(d, []).extend({**it, "description": it["description"] or "Täglich erhältlich"}
+                                           for it in daily)
     for items in menus.values():
         for it in items:
             it["tags"] = detect_tags(it["title"] + " " + it["description"])

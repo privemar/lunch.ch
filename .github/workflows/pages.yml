@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Menüs automatisch aktualisieren (Zeiten in UTC; Schweiz = UTC+1 im Winter, UTC+2 im Sommer):
+  schedule:
+    - cron: "17 5 * * 1-5"   # Mo–Fr ca. 06:17 Uhr Schweizer Zeit (Winter)
+    - cron: "47 8 * * 1-5"   # Mo–Fr ca. 09:47 Uhr – falls ein Betrieb sein PDF erst am Morgen hochlädt
+    - cron: "17 17 * * 0"    # Sonntag ca. 18:17 Uhr – Wochenmenüs sind oft schon am Wochenende online
 
 # Sicherheit: standardmässig nur Leserechte. Schreibrechte nur dort, wo sie gebraucht werden.
 permissions:
@@ -23,6 +28,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+
+      # Holt die aktuellen Menü-PDFs der echten Betriebe (Link wird jedes Mal neu auf deren Seite gesucht)
+      # und schreibt web/data/. Klappt eine Seite nicht, bleiben deren zuletzt gespeicherte Daten stehen.
+      - name: Menüs holen und auslesen
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet --require-virtualenv -r pipeline/requirements.txt
+          cd pipeline && ../.venv/bin/python run.py --online
 
       - name: Seite zusammenstellen
         run: |

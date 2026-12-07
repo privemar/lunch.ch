@@ -12,11 +12,12 @@ window.LUNCH_DATA = [
     },
     "openingHours": "Mo–Fr 06:30–18:30",
     "website": "https://example.com/sonnenkorn",
+    "demo": true,
     "source": {
       "type": "pdf_scrape",
       "url": "sample_pdfs/sonnenkorn_wochenmenue.pdf",
       "sha256": "7bf571873d685a6dbaafd3e83b93374c3ec73432ca7dabb0cd92ac9882ec7f54",
-      "fetchedAt": "2026-11-25T08:46:49",
+      "fetchedAt": "2026-12-07T20:46:49",
       "confidence": 1.0
     },
     "menus": [
@@ -135,11 +136,12 @@ window.LUNCH_DATA = [
     },
     "openingHours": "Mo–Sa 07:00–18:00",
     "website": "https://example.com/zuckerhut",
+    "demo": true,
     "source": {
       "type": "pdf_scrape",
       "url": "sample_pdfs/zuckerhut_mittag.pdf",
       "sha256": "b0bec6cdb5201a15586e9c780b32669ae99475971b8d1fd93fa8ca74be94418b",
-      "fetchedAt": "2026-11-25T08:46:49",
+      "fetchedAt": "2026-12-07T20:46:49",
       "confidence": 1.0
     },
     "menus": [
@@ -224,11 +226,12 @@ window.LUNCH_DATA = [
     },
     "openingHours": "Mo–Fr 11:30–14:00, 18:00–22:00",
     "website": "https://example.com/limmatblick",
+    "demo": true,
     "source": {
       "type": "pdf_scrape",
       "url": "sample_pdfs/limmatblick_wochenkarte.pdf",
       "sha256": "7aa1aabd9d129bf3676b046ae5a8dc7186edfd481380140a308cd1bfdd8874d3",
-      "fetchedAt": "2026-11-25T08:46:49",
+      "fetchedAt": "2026-12-07T20:46:49",
       "confidence": 1.0
     },
     "menus": [
@@ -354,11 +357,12 @@ window.LUNCH_DATA = [
     },
     "openingHours": "Mo–Fr 06:00–19:00, Sa 07:00–16:00",
     "website": "https://example.com/kreis5",
+    "demo": true,
     "source": {
       "type": "pdf_scrape",
       "url": "sample_pdfs/kreis5_tagesmenue.pdf",
       "sha256": "42473956a42b897e7aa6ef07dfec4d021889d713092bbf8158d0681759eb86eb",
-      "fetchedAt": "2026-11-25T08:46:49",
+      "fetchedAt": "2026-12-07T20:46:49",
       "confidence": 1.0
     },
     "menus": [
@@ -445,11 +449,12 @@ window.LUNCH_DATA = [
     },
     "openingHours": "Mo–Fr 07:30–18:30",
     "website": "https://example.com/huber",
+    "demo": true,
     "source": {
       "type": "pdf_scrape",
       "url": "sample_pdfs/huber_mittagstisch.pdf",
       "sha256": "b63d2cf8e88089040815ee2782fc11b81a2caeb8d212cc93f52e1f623b649e92",
-      "fetchedAt": "2026-11-25T08:46:49",
+      "fetchedAt": "2026-12-07T20:46:49",
       "confidence": 1.0
     },
     "menus": [
@@ -534,11 +539,12 @@ window.LUNCH_DATA = [
     },
     "openingHours": "Mo–Fr 07:00–17:00",
     "website": "https://example.com/gleis",
+    "demo": true,
     "source": {
       "type": "pdf_scrape",
       "url": "sample_pdfs/gleis_lunch.pdf",
       "sha256": "7b41674960615cd8ba499470e5a10d6720b30087f8560e884d94496ea7d3b68d",
-      "fetchedAt": "2026-11-25T08:46:49",
+      "fetchedAt": "2026-12-07T20:46:49",
       "confidence": 1.0
     },
     "menus": [

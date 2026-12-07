@@ -21,7 +21,9 @@ function cleanData(raw) {
     if (lat == null || lng == null || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
     return {
       id: txt(b.id, 100), name: txt(b.name, 120), category: CATS[b.category] ? b.category : "restaurant",
-      openingHours: txt(b.openingHours, 120),
+      openingHours: txt(b.openingHours, 120), phone: txt(b.phone, 40), demo: b.demo === true,
+      // Link zum Original-Menü nur, wenn es eine echte https-Adresse ist (keine javascript:-Links o.ä.)
+      menuUrl: /^https:\/\/[^\s"'<>]+$/.test(b?.source?.url || "") ? b.source.url.slice(0, 500) : "",
       location: {lat, lng, address: txt(b.location.address, 160)},
       menus: (Array.isArray(b.menus) ? b.menus : []).filter(m => ISO_DAY.test(m?.date)).slice(0, 31).map(m => ({
         date: m.date,
@@ -45,8 +47,9 @@ function km(a,b){const R=6371,r=x=>x*Math.PI/180,dLa=r(b.lat-a.lat),dLo=r(b.lng-
   const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
 
 // Tage als Pillen
-const days=[...new Set(data.flatMap(b=>b.menus.map(m=>m.date)))].sort();
-const todayIso=new Date().toISOString().slice(0,10);
+const todayIso=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Zurich"}); // JJJJ-MM-TT, Schweizer Zeit
+const allDays=[...new Set(data.flatMap(b=>b.menus.map(m=>m.date)))].sort();
+const days=allDays.some(d=>d>=todayIso)?allDays.filter(d=>d>=todayIso):allDays; // vergangene Tage ausblenden
 state.day = days.includes(todayIso) ? todayIso : days[0];
 function renderDays(){
   $("#days").innerHTML=days.map(d=>{const dt=new Date(d+"T12:00");

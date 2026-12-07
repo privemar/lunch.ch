@@ -1,7 +1,7 @@
 # Lunch.ch – Prototyp
 
 Mittagsmenüs in der Nähe finden: Standort abfragen, Karte oder Liste, alle Menüs im gleichen Format.
-**Alle Betriebe und Menüs hier sind fiktive Beispieldaten (Zürich).**
+**Erster echter Betrieb: Hüppin Metzg (Zürich-Oerlikon).** Die übrigen Betriebe sind fiktive Beispieldaten und auf der Seite als «Beispiel» markiert.
 
 ## Starten
 ```bash
@@ -46,3 +46,14 @@ Die Bilder liegen im Repo (`web/img/`, `design-vorschlaege/shared/img/`), die Sc
 Einmalig nötig: unter *Settings → Pages → Source* „GitHub Actions“ wählen.
 
 Live: https://privemar.github.io/lunch.ch/
+
+### Automatische Menü-Aktualisierung
+Derselbe Workflow läuft zusätzlich nach Zeitplan (Mo–Fr früh morgens und gegen 10 Uhr, Sonntagabend).
+Dabei holt `pipeline/run.py --online` für jeden echten Betrieb (`menu_page` in `sources.json`) den aktuellen
+PDF-Link von dessen Webseite, liest das PDF aus und veröffentlicht die Seite neu. Menüs aus vergangenen
+Wochen werden ausgeblendet. Manuell auslösen: *Actions → Website veröffentlichen → Run workflow*.
+Hinweis: GitHub pausiert Zeitpläne in Repos ohne Aktivität während 60 Tagen; dann im Actions-Tab wieder aktivieren.
+
+**Neuen Betrieb hinzufügen:** Eintrag in `pipeline/sources.json` mit `menu_page` (Seite mit dem PDF-Link),
+Adresse und Koordinaten (z.B. von map.geo.admin.ch). Bei Pull Requests prüft
+`.github/workflows/pipeline-test.yml` die Auslese mit dem echten PDF und zeigt das Ergebnis als Hinweis an.
