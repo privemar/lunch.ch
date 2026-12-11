@@ -2,8 +2,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1d1612;--card:#271e18;--ink:#f3e8d6;--muted:#b9a58f;--line:#3d3027}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.55 Lora,Georgia,serif;color:var(--ink);background:var(--paper);
-  background-image:radial-gradient(#0000000a 1px,transparent 1px);background-size:4px 4px}
+body{margin:0;font:16.5px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);}
 button{font:inherit;cursor:pointer;color:inherit}
 a{color:inherit}
 
@@ -17,20 +16,20 @@ a{color:inherit}
 .sign{display:flex;justify-content:center;margin-top:-40px;position:relative;z-index:2}
 .sign-inner{background:var(--card);border:3px double var(--red);outline:6px solid var(--card);padding:10px 42px 12px;text-align:center;box-shadow:0 10px 24px -12px #0007;
   display:flex;flex-direction:column;align-items:center;line-height:1.1}
-.sign small{font-style:italic;color:var(--muted);font-size:14px}
-.brand{font:900 44px/1 "Playfair Display",serif;text-decoration:none;letter-spacing:.01em;color:var(--red)}
+.sign small{color:var(--muted);font-size:14px}
+.brand{font:800 44px/1 Archivo,sans-serif;text-decoration:none;letter-spacing:.01em;color:var(--red)}
 .brand span{color:var(--ink)}
 
 /* Hero */
 .hero{max-width:1200px;margin:0 auto;padding:56px clamp(16px,4vw,40px) 30px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.hand{font-family:Caveat,cursive;color:var(--red);font-size:32px;margin:0;transform:rotate(-3deg);display:inline-block}
+.hand{font-family:Kalam,cursive;color:var(--red);font-size:32px;margin:0;transform:rotate(-3deg);display:inline-block}
 .hand.small{font-size:22px;transform:none;color:var(--muted)}
 .hand b{color:var(--red)}
-h1{font:900 clamp(40px,5.6vw,68px)/1.02 "Playfair Display",serif;margin:8px 0 18px}
-h1 em{color:var(--red);font-style:italic;font-weight:700}
+h1{font:800 clamp(40px,5.6vw,68px)/1.02 Archivo,sans-serif;margin:8px 0 18px}
+h1 em{color:var(--red);font-weight:700}
 .lead{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 28px}
 .cta-row{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.stamp{width:170px;height:170px;border-radius:50%;border:0;background:var(--red);color:#fff8e8;font:italic 700 19px/1.2 "Playfair Display",serif;
+.stamp{width:170px;height:170px;border-radius:50%;border:0;background:var(--red);color:#fff8e8;font:800 18px/1.1 Archivo,sans-serif;
   box-shadow:0 0 0 5px var(--paper),0 0 0 7px var(--red),0 14px 24px -10px #6b0a10aa;transform:rotate(-8deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .stamp:hover{transform:rotate(0) scale(1.05)}
 .stamp.busy{animation:wobble .6s ease-in-out infinite}
@@ -39,34 +38,34 @@ h1 em{color:var(--red);font-style:italic;font-weight:700}
 .photo{margin:0;background:#fffdf7;padding:14px 14px 10px;box-shadow:0 18px 40px -18px #3b1a0a88;transform:rotate(2deg);transition:transform .4s}
 .photo:hover{transform:rotate(0)}
 .photo-img{aspect-ratio:4/3;background:#d9c6a8 center/cover;filter:sepia(.18) saturate(1.05)}
-.photo figcaption{font-family:Caveat,cursive;font-size:22px;text-align:center;color:var(--muted);padding-top:6px}
+.photo figcaption{font-family:Kalam,cursive;font-size:22px;text-align:center;color:var(--muted);padding-top:6px}
 
 .divider{display:flex;align-items:center;gap:16px;max-width:600px;margin:20px auto;color:var(--red);font-size:28px}
 .divider::before,.divider::after{content:"";flex:1;border-top:2px dotted var(--red)}
 
 /* Finder */
 .finder{max-width:1300px;margin:0 auto;padding:0 clamp(16px,3vw,32px) 40px}
-h2{font:italic 700 36px "Playfair Display",serif;text-align:center;margin:0 0 18px}
+h2{font:800 36px Archivo,sans-serif;text-align:center;margin:0 0 18px}
 .bar{display:flex;gap:14px 22px;align-items:center;justify-content:center;flex-wrap:wrap;padding-bottom:14px;border-bottom:2px solid var(--line)}
 .days{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .day{border:1px solid var(--line);background:var(--card);padding:6px 12px;display:flex;flex-direction:column;align-items:center;line-height:1.15;min-width:60px;border-radius:4px;transition:all .2s}
-.day small{font-style:italic;color:var(--muted);font-size:13px}.day b{font-family:"Playfair Display",serif;font-size:17px}
+.day small{color:var(--muted);font-size:13px}.day b{font-family:Archivo,sans-serif;font-size:17px}
 .day:hover{border-color:var(--red)}
 .day.on{background:var(--red);border-color:var(--red);color:#fff8e8;transform:translateY(-3px);box-shadow:0 6px 12px -6px #6b0a1099}.day.on small{color:inherit}
-.radius{display:flex;align-items:center;gap:10px;font-style:italic}
+.radius{display:flex;align-items:center;gap:10px}
 input[type=range]{accent-color:var(--red);width:130px}
 .tabs{display:flex;border:2px solid var(--red);border-radius:4px;overflow:hidden}
-.tab{border:0;background:var(--card);padding:6px 18px;font-family:"Playfair Display",serif;font-weight:700}
+.tab{border:0;background:var(--card);padding:6px 18px;font-family:Archivo,sans-serif;font-weight:700}
 .tab.active{background:var(--red);color:#fff8e8}
 
 .cats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:20px 0 6px}
-.cat{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;font-style:italic;font-size:15px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;font-size:15px}
 .cat-img{width:88px;height:88px;border-radius:50%;background:var(--card) center/cover;border:3px double var(--red);outline:4px solid var(--card);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .cat:hover .cat-img{transform:rotate(-6deg) scale(1.05)}
 .cat.on .cat-img{outline-color:var(--red)}
 .cat.on{color:var(--red);font-weight:600}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px 0 24px}
-.chip{border:1px dashed var(--muted);background:transparent;border-radius:999px;padding:3px 14px;font-style:italic;font-size:15px}
+.chip{border:1px dashed var(--muted);background:transparent;border-radius:999px;padding:3px 14px;font-size:15px}
 .chip.on{border-style:solid;border-color:var(--red);background:var(--red);color:#fff8e8}
 
 main{display:grid;gap:26px}
@@ -86,18 +85,18 @@ main.view-list .card{margin:0}
 @keyframes in{from{opacity:0;transform:translateY(14px) rotate(var(--tilt))}to{opacity:1}}
 .medal{width:78px;height:78px;margin:-4px auto 6px;border-radius:50%;background:var(--paper) center/cover;border:2px solid var(--red)}
 .cat-label{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
-.card h3{font:900 25px/1.15 "Playfair Display",serif;margin:2px 0 4px}
-.meta{font-size:14px;font-style:italic;color:var(--muted);margin:0}
+.card h3{font:800 25px/1.15 Archivo,sans-serif;margin:2px 0 4px}
+.meta{font-size:14px;color:var(--muted);margin:0}
 .orn{color:var(--red);margin:8px 0 4px;letter-spacing:.2em}
 .dish{text-align:left;padding:8px 0}
 .line{display:flex;align-items:baseline;gap:6px}
 .line i,.pd i{flex:1;border-bottom:2px dotted var(--muted);transform:translateY(-4px);min-width:20px}
 .dt{font-weight:600}
-.price{font-family:"Playfair Display",serif;font-weight:700;white-space:nowrap;color:var(--red)}
+.price{font-family:Archivo,sans-serif;font-weight:700;white-space:nowrap;color:var(--red)}
 .dd{font-size:14px;color:var(--muted)}
-.tags{font-size:13px;font-style:italic;color:var(--muted)}
+.tags{font-size:13px;color:var(--muted)}
 .t-vegan,.t-vegetarisch{color:#2f7a3a}
-.empty{font-style:italic;color:var(--muted);text-align:center;padding:40px 0}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
 
 /* Marker */
 .pin-wrap{background:none;border:0}
@@ -108,14 +107,14 @@ main.view-list .card{margin:0}
 .me{width:22px;height:22px;border-radius:50%;background:#1f4e8c;border:4px solid #fffaf0;box-shadow:0 0 0 0 #1f4e8c88;animation:pingb 2s infinite}
 @keyframes pingb{to{box-shadow:0 0 0 16px #1f4e8c00}}
 .leaflet-popup-content-wrapper{border-radius:4px;background:#fffaf0;border:2px solid var(--red)}
-.leaflet-popup-content{font:14px/1.4 Lora,serif;margin:12px 14px}
-.pop b{font:900 18px "Playfair Display",serif}.pop small{display:block;font-style:italic;color:#7a6553;margin:2px 0 6px}
+.leaflet-popup-content{font:14px/1.4 Archivo,sans-serif;margin:12px 14px}
+.pop b{font:800 18px Archivo,sans-serif}.pop small{display:block;color:#7a6553;margin:2px 0 6px}
 .pd{display:flex;align-items:baseline;gap:6px;padding:3px 0}.pd em{font-style:normal;font-weight:700;color:#b5121b;white-space:nowrap}
-footer{margin-top:20px}footer p{text-align:center;color:var(--muted);font-size:13px;font-style:italic;padding:14px 16px 30px;margin:0}
-footer p.by{display:table;margin:22px auto 0;padding:5px 18px;border:3px double var(--red);background:var(--card);color:var(--red);font:700 15px/1.2 "Playfair Display",Georgia,serif;font-style:normal;letter-spacing:.06em}
+footer{margin-top:20px}footer p{text-align:center;color:var(--muted);font-size:13px;padding:14px 16px 30px;margin:0}
+footer p.by{display:table;margin:22px auto 0;padding:5px 18px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--card);color:var(--red);font:800 16px/1.2 Archivo,sans-serif;font-stretch:78%;letter-spacing:.03em}
 @media (max-width:820px){.hero{grid-template-columns:1fr;gap:30px;padding-top:36px}.photo{order:-1;transform:rotate(1.5deg)}
   .stamp{width:140px;height:140px;font-size:16px}.brand{font-size:36px}.sign-inner{padding:8px 24px}main.view-list #list{grid-template-columns:1fr}.cat-img{width:70px;height:70px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none;transition:none}.card{opacity:1}}
 
 /* Fiktive Beispielbetriebe deutlich kennzeichnen */
 .demo{display:inline-block;margin-left:6px;padding:1px 7px;border:1px dashed currentColor;border-radius:3px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:transparent;vertical-align:middle}
@@ -125,9 +124,9 @@ footer p.by{display:table;margin:22px auto 0;padding:5px 18px;border:3px double 
 /* Tagesauswahl bleibt beim Scrollen sichtbar; jede Karte nennt den gewählten Tag */
 @media (min-width:800px){.bar{position:sticky;top:0;z-index:1100;background:var(--paper);padding-top:10px}}
 @media (max-width:600px){.days-label{flex-basis:100%;text-align:center;margin:0}}
-.days-label{align-self:center;font-style:italic;color:var(--muted);font-size:14px;margin-right:4px}
-.card .menu-day{margin:0 0 6px;text-align:center;font-family:"Playfair Display",serif;font-size:15px;letter-spacing:.06em;color:var(--red)}
-.pop .pop-day{display:block;color:var(--red);font-style:italic}
+.days-label{align-self:center;color:var(--muted);font-size:14px;margin-right:4px}
+.card .menu-day{margin:0 0 6px;text-align:center;font-family:Archivo,sans-serif;font-size:15px;letter-spacing:.06em;color:var(--red)}
+.pop .pop-day{display:block;color:var(--red)}
 
 /* Wochenplan eines Betriebs (öffnet sich als Fenster) */
 .name-link{all:unset;cursor:pointer;border-bottom:2px dotted var(--line)}
@@ -137,13 +136,107 @@ footer p.by{display:table;margin:22px auto 0;padding:5px 18px;border:3px double 
 .pop .week-btn{margin-top:8px;font-size:14px;padding:4px 10px}
 .week{width:min(640px,94vw);max-height:90vh;padding:26px 24px 20px;border:2px solid var(--red);border-radius:6px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 20px 50px -10px #000a}
 .week::backdrop{background:#2b1d14b3}
-.week h3{font:900 26px/1.15 "Playfair Display",serif;margin:2px 0 4px}
-.week .meta{color:var(--muted);font-style:italic;margin:0 0 6px}
-.week-h{font:700 15px "Playfair Display",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:14px 0 4px}
+.week h3{font:800 26px/1.15 Archivo,sans-serif;margin:2px 0 4px}
+.week .meta{color:var(--muted);margin:0 0 6px}
+.week-h{font:700 15px Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:14px 0 4px}
 .week-close{position:sticky;top:0;float:right;margin:-14px -10px 0 0;width:36px;height:36px;border:0;border-radius:50%;background:var(--paper);font-size:24px;line-height:1}
 .wday{border-top:1px dashed var(--line);padding:10px 0 4px;scroll-margin-top:10px}
-.wday h5{margin:0 0 2px;font:700 18px "Playfair Display",serif;color:var(--red)}
+.wday h5{margin:0 0 2px;font:700 18px Archivo,sans-serif;color:var(--red)}
 .wday.today{background:color-mix(in srgb,var(--red) 7%,transparent);border:1px solid var(--red);border-radius:4px;padding:10px 12px 4px}
 .wday.past{opacity:.55}
 /* Echte Logos (meist breit, transparent): ganz zeigen statt zuschneiden */
 .medal.logo,.pin span.logo{background-color:#fff;background-size:84% auto;background-repeat:no-repeat}
+
+/* Öffnungs-Hinweis */
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-style:normal;font-weight:600;padding:1px 9px;border-radius:999px;margin:4px 0 6px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.is-open{color:#1f6b2c;background:#e3f2e0}
+.status.is-closed{color:var(--muted);background:color-mix(in srgb,var(--muted) 14%,transparent)}
+.pop .status{display:flex;width:max-content}
+
+/* Schnellfilter: jetzt offen, Preis, Sortierung */
+.quickf{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:12px 0 0}
+.quickf .chip{font-style:normal;font-weight:600;border-style:solid;border-color:var(--red);color:var(--red)}
+.quickf .chip.on{color:#fff8e8}
+.quickf .chip:disabled{opacity:.45;cursor:not-allowed}
+.chip-open .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2f9a44;margin-right:6px;vertical-align:1px}
+.sort{font-size:15px;color:var(--muted);margin-left:6px}
+.sort select{font:inherit;font-style:normal;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+
+/* «Heute in der Nähe»: waagrecht wischbare Kärtchen */
+.today{max-width:1300px;margin:0 auto;padding:0 clamp(16px,3vw,32px) 10px}
+.today-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.today h2{text-align:left;font-size:28px;margin:0 0 10px}
+.today-all{color:var(--red);white-space:nowrap}
+.today-list{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
+.mini{flex:0 0 min(300px,82vw);scroll-snap-align:start;display:flex;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);
+  box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--red),0 8px 18px -12px #3b1a0a99;padding:14px;border-radius:2px;align-items:flex-start}
+.mini:hover,.mini:focus-visible{transform:translateY(-2px)}
+.mini-img{flex:0 0 64px;height:64px;border-radius:50%;background:var(--paper) center/cover;border:2px solid var(--red)}
+.mini-img.logo{background-color:#fff;background-size:84% auto;background-repeat:no-repeat}
+.mini-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mini-dish{font:700 17px/1.25 Archivo,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini-biz{font-size:14px;color:var(--muted)}
+.mini-meta{font-size:14px}
+.mini .status{align-self:flex-start;margin:4px 0 0}
+.today-empty{color:var(--muted)}
+
+/* Handy: zuerst das Essen, dann die Stimmung */
+@media (max-width:820px){
+  .band{height:34px}.sign{margin-top:-26px}.sign small{display:none}.brand{font-size:30px}.sign-inner{padding:6px 20px}
+  .hero{padding:16px 16px 6px;gap:0}
+  .hero .photo,.hero p.hand,.hero .lead{display:none}
+  h1{font-size:30px;margin:0 0 12px}h1 br{display:none}
+  .cta-row{flex-direction:column;align-items:stretch;gap:8px}
+  .stamp{width:100%;height:auto;border-radius:999px;transform:none;padding:14px 18px;font-size:18px;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--red),0 10px 18px -10px #6b0a10aa}
+  .stamp br{display:none}.stamp:hover{transform:none}
+  .loc-note{text-align:center}.loc-note br{display:none}.loc-note .hand.small{font-size:18px;margin-left:4px}
+  .today h2{font-size:24px}
+}
+
+/* Kontaktblock: überall gleich (Karte, Popup, Wochenplan) */
+.contact{list-style:none;margin:6px auto 4px;padding:8px 12px;display:inline-flex;flex-direction:column;gap:3px;text-align:left;font-size:14px;color:var(--muted);
+  border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);max-width:100%}
+.contact li{display:flex;gap:8px;align-items:baseline}
+.contact .ci{flex:0 0 1.2em;text-align:center;font-size:13px}
+.contact a{color:var(--red);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.pop .contact{display:flex;margin:4px 0 8px;padding:6px 0;font-size:13px}
+
+/* Typografie «Schweizer Druck» (2026-12): Archivo (Grotesk, schmal für Titel), Source Serif 4 für Gerichte, Kalam nur als Handschrift-Akzent.
+   Weniger Deko-Klischees: keine Punktlinien, kein runder Stempel, Papierkörnung statt Punktraster. */
+/* weniger Ornament-Klischees */
+.line i,.pd i{border:0}
+.photo figcaption,.hand{font-family:Kalam,cursive;font-weight:400}
+.hand{font-size:26px;transform:rotate(-1.5deg)}
+.photo figcaption{font-size:18px}
+/* Papier mit leichter Körnung statt Punktraster */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px 160px}
+.hand b{font-family:var(--num-font);font-weight:700;font-size:.8em}
+/* runder Stempel → schlichter Knopf wie ein Schild */
+.stamp{width:auto;height:auto;border-radius:3px;padding:16px 24px;transform:none;box-shadow:0 3px 0 var(--red2),0 12px 20px -12px #6b0a10aa}
+.stamp br{display:none}.stamp:hover{transform:translateY(-1px)}
+.photo{transform:rotate(.8deg);padding:10px 10px 8px}
+:root{--num-font:Archivo,sans-serif}
+/* Variante B: Schweizer Grotesk – wie ein gedrucktes Plakat/Menüblatt */
+body{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:16.5px}
+.brand{font:800 42px/1 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase;letter-spacing:.01em}
+.sign small{font-style:normal;text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+.sign-inner{border:0;outline:0;border-radius:0;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}
+h1{font:800 clamp(40px,5.8vw,74px)/.98 Archivo,sans-serif;font-stretch:72%;text-transform:uppercase;letter-spacing:-.005em}
+h1 em{font-style:normal}
+h2,.today h2{font-family:Archivo,sans-serif;font-style:normal;font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:.01em}
+.stamp{font:800 18px/1.1 Archivo,sans-serif;font-stretch:80%;text-transform:uppercase}
+.lead,.meta,.mini-biz,.tags,.sort,.radius,.cat,.chip,.day small,.days-label,.today-all,footer p,.empty,.loc-note,.contact{font-style:normal}
+.day b,.tab,.week-h,.wday h5{font-family:Archivo,sans-serif;font-stretch:80%}
+.card h3,.week h3,.pop b{font:800 26px/1.05 Archivo,sans-serif;font-stretch:78%;text-transform:uppercase}
+.menu-day{font-family:Archivo,sans-serif;text-transform:uppercase;font-size:12px;letter-spacing:.14em}
+.dt,.mini-dish,.pd span{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:17px;line-height:1.3}
+.dd{font-family:"Source Serif 4",serif;font-style:italic}
+.price,.pd em{font-family:Archivo,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.card{box-shadow:0 10px 22px -16px #3b1a0a99;border:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);text-align:left}
+.card .medal{margin:-4px 0 6px;width:60px;height:60px;border-width:0}
+.card .contact{margin-left:0;border-top-style:solid;border-bottom-style:solid;border-left:0;border-right:0}
+.card .src,.card .week-btn{margin-left:0}
+.dish{border-bottom:1px solid var(--line)}
+.mini{box-shadow:0 8px 18px -14px #3b1a0a99;border:0;border-top:3px solid var(--ink);border-radius:0}
+.mini-dish{font-size:16px}
