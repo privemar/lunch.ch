@@ -107,6 +107,504 @@
     "parser": "arnold"
   },
   {
+    "id": "hornecker",
+    "name": "Metzgerei Hornecker",
+    "category": "metzgerei",
+    "location": {
+      "lat": 47.377869,
+      "lng": 8.510487,
+      "address": "Albisriederplatz 1",
+      "zip": "8003",
+      "city": "Zürich"
+    },
+    "openingHours": "Mittagsmenü Mo–Fr ab 11:30",
+    "phone": "044 492 18 44",
+    "website": "https://www.hornecker.ch/",
+    "menuLink": "https://www.hornecker.ch/aktuell",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Heisses Tagesmenü, Fr. 13.80",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "metzgerei-keller",
+    "name": "Metzgerei Keller",
+    "category": "metzgerei",
+    "location": {
+      "lat": 47.365253,
+      "lng": 8.521288,
+      "address": "Manessestrasse 88",
+      "zip": "8045",
+      "city": "Zürich"
+    },
+    "openingHours": "Wochenmenü Mo–Fr",
+    "phone": "044 462 00 80",
+    "website": "https://www.metzgerei-keller.ch/",
+    "menuLink": "https://www.metzgerei-keller.ch/de/wochenmenue",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Tagesmenü Fr. 13.–, mit Getränk Fr. 15.–",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "seefeld-metzgerei",
+    "name": "Seefeld Metzgerei",
+    "category": "metzgerei",
+    "location": {
+      "lat": 47.354725,
+      "lng": 8.557576,
+      "address": "Seefeldstrasse 181",
+      "zip": "8008",
+      "city": "Zürich"
+    },
+    "openingHours": "Wochenmenü / Take-away Mo–Fr",
+    "phone": "044 422 33 56",
+    "website": "https://www.seefeldmetzgerei.ch/",
+    "menuLink": "https://www.seefeldmetzgerei.ch/menu.php",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Tagesmenü zum Mitnehmen, dazu Suppe",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "metzgerei-reif",
+    "name": "Metzgerei Reif",
+    "category": "metzgerei",
+    "location": {
+      "lat": 47.373329,
+      "lng": 8.553033,
+      "address": "Zürichbergstrasse 20",
+      "zip": "8032",
+      "city": "Zürich"
+    },
+    "openingHours": "Take-away Mo–Fr 11:00–13:30",
+    "phone": "044 251 67 77",
+    "website": "https://www.reif-metzgerei.ch/",
+    "menuLink": "https://www.reif-metzgerei.ch/menu/",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Menüs direkt aus dem Topf",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "zum-chalte-brunne",
+    "name": "Zum chalte Brunne (Bio-Metzgerei)",
+    "category": "metzgerei",
+    "location": {
+      "lat": 47.372532,
+      "lng": 8.543844,
+      "address": "Stüssihofstatt 10",
+      "zip": "8001",
+      "city": "Zürich"
+    },
+    "openingHours": "Di–Sa ab 10:00, Mittagsmenü täglich wechselnd",
+    "phone": "044 304 66 09",
+    "website": "https://www.zumchaltebrunne.ch/",
+    "menuLink": "https://www.zumchaltebrunne.ch/menu",
+    "lunchDays": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "lunchInfo": "Täglich wechselndes Mittagsmenü mit Bio-Fleisch",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "metzgerei-kuenzli",
+    "name": "Metzgerei Künzli",
+    "category": "metzgerei",
+    "location": {
+      "lat": 47.34285,
+      "lng": 8.480802,
+      "address": "Mülistrasse 7",
+      "zip": "8143",
+      "city": "Stallikon"
+    },
+    "openingHours": "Tagesmenüs Mo–Sa (Take-away)",
+    "phone": "044 701 80 80",
+    "website": "https://metzgereikuenzli.ch/",
+    "menuLink": "https://metzgereikuenzli.ch/de/take-away",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "lunchInfo": "Menüplan der Woche",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "angst-metzgerei",
+    "name": "Angst Metzgerei",
+    "category": "metzgerei",
+    "location": {
+      "lat": 47.51786,
+      "lng": 8.54104,
+      "address": "Marktgasse 19",
+      "zip": "8180",
+      "city": "Bülach"
+    },
+    "openingHours": "Take-away-Mittagsmenü (Öffnungszeiten auf der Webseite)",
+    "phone": "044 860 14 43",
+    "website": "https://www.angst-metzgerei.ch/",
+    "menuLink": "https://www.angst-metzgerei.ch/wochenmenu",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Take-away-Mittagsmenü Fr. 14.–",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "steiner-beck-oerlikon",
+    "name": "Steiner-Beck Oerlikon",
+    "category": "baeckerei",
+    "location": {
+      "lat": 47.414856,
+      "lng": 8.560035,
+      "address": "Hagenholzstrasse 85",
+      "zip": "8050",
+      "city": "Zürich"
+    },
+    "openingHours": "Mo–Fr 06:00–18:30, Sa 07:00–14:00, So 08:00–17:00",
+    "phone": "043 299 90 70",
+    "website": "https://www.steiner-beck.ch/",
+    "menuLink": "https://www.steiner-beck.ch/tagesmenue/oerlikon/",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Tagesmenü Fleisch Fr. 18.–, Vegi Fr. 16.–, mit Salat oder Suppe",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "cafe-muehlebach",
+    "name": "Cafe Mühlebach",
+    "category": "cafe",
+    "location": {
+      "lat": 47.363884,
+      "lng": 8.551895,
+      "address": "Mühlebachstrasse 43",
+      "zip": "8008",
+      "city": "Zürich"
+    },
+    "openingHours": "Mo–Fr 06:00–18:00, Sa 07:30–14:30",
+    "phone": "044 251 19 40",
+    "website": "https://cafe-muehlebach.ch/",
+    "menuLink": "https://cafe-muehlebach.ch/",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Wochenhits (Wochenmenü als PDF auf der Webseite)",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "brot-bistro-bar",
+    "name": "Brot Bistro Bar",
+    "category": "restaurant",
+    "location": {
+      "lat": 47.377804,
+      "lng": 8.524456,
+      "address": "Hohlstrasse 67",
+      "zip": "8004",
+      "city": "Zürich"
+    },
+    "openingHours": "Di, Mi, So 09:00–18:00, Do–Sa 09:00–22:00, Mo Ruhetag",
+    "phone": "077 266 75 65",
+    "website": "https://www.brot.zuerich/",
+    "menuLink": "https://www.brot.zuerich/#menu",
+    "lunchDays": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Wochenmenü mit Tagessuppe",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "restaurant-riedbach",
+    "name": "Restaurant Riedbach",
+    "category": "restaurant",
+    "location": {
+      "lat": 47.414322,
+      "lng": 8.559802,
+      "address": "Hagenholzstrasse 104a",
+      "zip": "8050",
+      "city": "Zürich"
+    },
+    "openingHours": "Mo, Di, Do, Fr 08:00–22:00, Mi 08:00–14:00",
+    "phone": "044 300 14 74",
+    "website": "https://www.restaurant-riedbach.ch/",
+    "menuLink": "https://www.restaurant-riedbach.ch/restaurant/tagesmenu.html",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Tagesmenüs, auch Take-away",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "ristorante-virtu",
+    "name": "Ristorante Virtù",
+    "category": "restaurant",
+    "location": {
+      "lat": 47.410984,
+      "lng": 8.537676,
+      "address": "Birchstrasse 147",
+      "zip": "8050",
+      "city": "Zürich"
+    },
+    "openingHours": "Mo–Do 11:00–14:00 / 17:00–22:00, Fr bis 23:00, Sa ab 17:00",
+    "phone": "044 203 52 65",
+    "website": "https://www.ristorante-virtu.ch/",
+    "menuLink": "https://www.ristorante-virtu.ch/wochenmen%C3%BC",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Italienisches Wochenmenü",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "simsim-oerlikon",
+    "name": "SimSim Oerlikon",
+    "category": "restaurant",
+    "location": {
+      "lat": 47.407471,
+      "lng": 8.547779,
+      "address": "Schwamendingenstrasse 16",
+      "zip": "8050",
+      "city": "Zürich"
+    },
+    "openingHours": "Mittagsmenü Mo–Fr",
+    "website": "https://sim-sim.ch/",
+    "menuLink": "https://sim-sim.ch/menu/",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Täglich wechselnde orientalische Mittagsgerichte",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "restaurant-metzgerhalle",
+    "name": "Restaurant Metzgerhalle",
+    "category": "restaurant",
+    "location": {
+      "lat": 47.410007,
+      "lng": 8.546416,
+      "address": "Schaffhauserstrasse 354",
+      "zip": "8050",
+      "city": "Zürich"
+    },
+    "openingHours": "Tagesmenü Mo–Fr",
+    "website": "https://metzgerhalle-oerlikon.ch/",
+    "menuLink": "https://metzgerhalle-oerlikon.ch/tagesmenu",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Tageshit und Menüs 1–4 inkl. Suppe oder Salat",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "anamira",
+    "name": "AnaMiRa",
+    "category": "restaurant",
+    "location": {
+      "lat": 47.364231,
+      "lng": 8.520545,
+      "address": "Üetlibergstrasse 30",
+      "zip": "8045",
+      "city": "Zürich"
+    },
+    "openingHours": "Mittagsmenü Mo–Fr 11:30–14:00",
+    "phone": "044 463 90 90",
+    "website": "https://www.anamira.ch/",
+    "menuLink": "https://www.anamira.ch/mittagsmenu",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Wechselndes italienisches Mittagsmenü",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "krone-altstetten",
+    "name": "Restaurant Krone Altstetten",
+    "category": "restaurant",
+    "location": {
+      "lat": 47.388367,
+      "lng": 8.483811,
+      "address": "Badenerstrasse 705",
+      "zip": "8048",
+      "city": "Zürich"
+    },
+    "openingHours": "Mittagsmenü Mo–Fr",
+    "phone": "044 211 33 88",
+    "website": "https://www.krone-altstetten.ch/",
+    "menuLink": "https://www.krone-altstetten.ch/",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Mittagsmenü der Woche (PDF auf der Startseite)",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "linde-oberstrass",
+    "name": "Linde Oberstrass",
+    "category": "restaurant",
+    "location": {
+      "lat": 47.383434,
+      "lng": 8.547997,
+      "address": "Universitätstrasse 91",
+      "zip": "8006",
+      "city": "Zürich"
+    },
+    "openingHours": "Mittagsmenüs Mo–Fr 11:30–14:00",
+    "phone": "044 362 21 09",
+    "website": "https://www.linde-oberstrass.ch/",
+    "menuLink": "https://www.linde-oberstrass.ch/guenstige-mittagsmenues-business-lunch",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Ab Fr. 22.50, Suppe oder Salat inbegriffen",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "tschadun-kloten",
+    "name": "Restaurant Tschadun",
+    "category": "restaurant",
+    "location": {
+      "lat": 47.448875,
+      "lng": 8.58583,
+      "address": "Hamelirainstrasse 5",
+      "zip": "8302",
+      "city": "Kloten"
+    },
+    "openingHours": "Lunch Mo–Fr 11:30–14:00",
+    "phone": "044 804 44 45",
+    "website": "https://tschadun.ch/",
+    "menuLink": "https://tschadun.ch/mittagsmenu/",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Wochenmenü klassisch oder vegetarisch",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "da-paulo-schlieren",
+    "name": "Ristorante Da Paulo",
+    "category": "restaurant",
+    "location": {
+      "lat": 47.400307,
+      "lng": 8.440872,
+      "address": "Goldschlägiplatz 1",
+      "zip": "8952",
+      "city": "Schlieren"
+    },
+    "openingHours": "Mittagsmenü Mo–Fr",
+    "phone": "044 730 21 21",
+    "website": "https://www.dapaulo.ch/",
+    "menuLink": "https://www.dapaulo.ch/wochenmenu",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Wochenmenü: Pasta, Fleisch oder Tages-Pizza",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
+    "id": "salmen-schlieren",
+    "name": "Restaurant Salmen",
+    "category": "restaurant",
+    "location": {
+      "lat": 47.396023,
+      "lng": 8.448219,
+      "address": "Uitikonerstrasse 17",
+      "zip": "8952",
+      "city": "Schlieren"
+    },
+    "openingHours": "Küche Mo–Fr 11:30–14:30 / 17:30–22:30",
+    "phone": "044 730 60 71",
+    "website": "https://salmen.ch/",
+    "menuLink": "https://salmen.ch/speisen-getraenke",
+    "lunchDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lunchInfo": "Tägliches Mittagsmenü",
+    "_hinweis": "Echter Betrieb (Etappe 2, 11.12.2026). Menü wird noch nicht ausgelesen; Lunch.ch verlinkt die Menü-Seite."
+  },
+  {
     "_hinweis": "Alle Betriebe sind FIKTIV (Beispieldaten für den Prototyp). Koordinaten liegen in Zürich.",
     "id": "baeckerei-sonnenkorn",
     "name": "Bäckerei Sonnenkorn",

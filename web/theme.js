@@ -13,6 +13,7 @@ window.THEME={
   empty:"Heute ist die Küche hier leider zu. Umkreis vergrössern oder Filter lockern.",
   markerHtml:(b,i)=>`<div class="pin" style="animation-delay:${i*90}ms"><span class="${b.logo?"logo":""}" style="background-image:url('${bizImg(b)}')"></span></div>`,
   popup:b=>`<div class="pop"><b>${esc(b.name)}</b>${b.demo?' <span class="demo">Beispiel</span>':""}<small>${esc(CATS[b.category])} · ${distTxt(b.dist)} · ${walkMin(b.dist)} Min. zu Fuss</small><small class="pop-day">${esc(dayLabel(state.day))}</small>
+    ${b.linkOnly?`<small>${esc(b.lunchInfo||"Mittagsmenü")}</small><a class="menu-link" href="${esc(b.menuLink)}" target="_blank" rel="noopener noreferrer nofollow">Menü ansehen ›</a>`:""}
     ${b.items.map(i=>`<div class="pd"><span>${esc(i.title)}</span><i></i><em>${i.priceChf!=null?"Fr. "+chf(i.priceChf):""}</em></div>`).join("")}
     <button class="week-btn" data-week="${esc(b.id)}">Ganzer Wochenplan ›</button></div>`,
   // Ein Gericht (für Liste und Wochenplan)
@@ -27,6 +28,8 @@ window.THEME={
     <div class="orn">~ ❦ ~</div>
     <p class="menu-day">Menü für ${esc(dayLabel(state.day))}</p>
     ${b.items.map(it=>THEME.dish(it)).join("")}
+    ${b.linkOnly?`<p class="link-only">${esc(b.lunchInfo||"Mittagsmenü")}<br><small>Das Menü steht auf der Webseite des Betriebs.</small></p>
+      <a class="menu-link" href="${esc(b.menuLink)}" target="_blank" rel="noopener noreferrer nofollow">Aktuelles Mittagsmenü ansehen ›</a>`:""}
     <button class="week-btn" data-week="${esc(b.id)}">Ganzer Wochenplan ›</button>
     ${b.menuUrl?`<p class="src"><a href="${esc(b.menuUrl)}" target="_blank" rel="noopener noreferrer nofollow">Original-Menü (PDF) ansehen</a></p>`:""}
   </article>`
