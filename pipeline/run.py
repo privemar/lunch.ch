@@ -9,6 +9,8 @@ Quellen (sources.json):
   "menu_html" + "parser": Menü steht als Text direkt auf der Webseite (Auslese-Regel in html_menus.py)
   "pdf_layout": besondere Auslese-Regel für ein PDF (sonst die allgemeine aus extract.py)
   "local_pdf": Beispiel-PDF im Repo
+  "menuLink" + "lunchDays" (+ "lunchInfo"): Menü wird noch nicht ausgelesen; Betrieb erscheint an den
+      Menü-Tagen (1 = Montag … 7 = Sonntag) mit Link auf seine Menü-Seite
   "demo": true  → fiktiver Beispielbetrieb, wird auf der Seite als «Beispiel» markiert
 """
 import argparse
@@ -124,6 +126,18 @@ def main():
             pdf_path = HERE / s["local_pdf"]
             url = s["local_pdf"]
             sha = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
+        if s.get("menuLink") and not any(s.get(k) for k in ("menu_html", "menu_page", "local_pdf")):
+            # Betrieb mit Mittagsmenü, dessen Menü (noch) nicht ausgelesen wird: Lunch.ch zeigt ihn an
+            # den Menü-Tagen (lunchDays, 1 = Montag) mit Link auf seine Menü-Seite.
+            biz = {k: v for k, v in s.items() if not k.startswith("_") and k not in INTERNAL_KEYS}
+            biz["source"] = {"type": "link", "url": s["menuLink"]}
+            biz["menus"] = []
+            logo = logo_for(s, args.online)
+            if logo:
+                biz["logo"] = logo
+            out.append(biz)
+            print(f"↗ {s['name']}: Menü-Link {s['menuLink']}")
+            continue
         if not pdf_path and menus is None:
             old = prev.get(s["id"])
             if old and not old.get("demo"):

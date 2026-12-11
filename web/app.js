@@ -25,7 +25,11 @@ function cleanData(raw) {
       logo: /^img\/logos\/[a-z0-9-]{1,80}\.(png|jpg|webp)$/.test(b.logo || "") ? b.logo : "",
       openingHours: txt(b.openingHours, 120), phone: txt(b.phone, 40), demo: b.demo === true,
       // Link zum Original-Menü nur, wenn es eine echte https-Adresse ist (keine javascript:-Links o.ä.)
-      menuUrl: /^https:\/\/[^\s"'<>]+$/.test(b?.source?.url || "") ? b.source.url.slice(0, 500) : "",
+      menuUrl: /^https:\/\/[^\s"'<>]+$/.test(b?.source?.url || "") && b?.source?.type !== "link" ? b.source.url.slice(0, 500) : "",
+      // Betriebe, deren Menü noch nicht ausgelesen wird: Link auf ihre Menü-Seite + Tage mit Mittagsmenü (1 = Montag)
+      menuLink: /^https:\/\/[^\s"'<>]+$/.test(b.menuLink || "") ? b.menuLink.slice(0, 500) : "",
+      lunchDays: (Array.isArray(b.lunchDays) ? b.lunchDays : []).filter(d => Number.isInteger(d) && d >= 1 && d <= 7),
+      lunchInfo: txt(b.lunchInfo, 160),
       location: {lat, lng, address: txt(b.location.address, 160)},
       menus: (Array.isArray(b.menus) ? b.menus : []).filter(m => ISO_DAY.test(m?.date)).slice(0, 31).map(m => ({
         date: m.date,
@@ -49,6 +53,7 @@ const bizImg = b => b.logo || catImg(b.category);   // Logo des Betriebs, sonst 
 function km(a,b){const R=6371,r=x=>x*Math.PI/180,dLa=r(b.lat-a.lat),dLo=r(b.lng-a.lng);
   const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
 
+const isoWeekday=d=>{const w=new Date(d+"T12:00").getDay();return w===0?7:w;}; // 1 = Montag … 7 = Sonntag
 // Tage als Pillen
 const todayIso=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Zurich"}); // JJJJ-MM-TT, Schweizer Zeit
 const allDays=[...new Set(data.flatMap(b=>b.menus.map(m=>m.date)))].sort();
@@ -94,9 +99,11 @@ function visible(){
     const dist=km(state.pos,b.location);
     const menu=b.menus.find(m=>m.date===state.day);
     let items=menu?menu.items:[];
+    // Nur Link aufs Menü: an seinen Menü-Tagen zeigen (nicht bei Gericht-Filtern wie «vegan», die wir nicht prüfen können)
+    const linkOnly=!b.menus.length&&!!b.menuLink&&!state.tags.size&&b.lunchDays.includes(isoWeekday(state.day));
     if(state.tags.size)items=items.filter(i=>[...state.tags].every(t=>i.tags.includes(t)||(t==="vegetarisch"&&i.tags.includes("vegan"))));
-    return {...b,dist,items};
-  }).filter(b=>(state.radius>=10||b.dist<=state.radius) && (!state.cats.size||state.cats.has(b.category)) && b.items.length)
+    return {...b,dist,items,linkOnly};
+  }).filter(b=>(state.radius>=10||b.dist<=state.radius) && (!state.cats.size||state.cats.has(b.category)) && (b.items.length||b.linkOnly))
     .sort((a,b)=>a.dist-b.dist);
 }
 
@@ -154,6 +161,8 @@ function openWeek(id){
     <h4 class="week-h">Wochenplan</h4>
     ${menus.length?menus.map(m=>`<section class="wday ${m.date===todayIso?"today":""} ${m.date<todayIso?"past":""}">
       <h5>${esc(dayLabel(m.date))}</h5>${m.items.map(it=>T.dish(it)).join("")}</section>`).join("")
+      :b.menuLink?`<p class="meta">${b.lunchInfo?esc(b.lunchInfo)+". ":""}Das aktuelle Menü steht auf der Webseite des Betriebs.</p>
+        <a class="menu-link" href="${esc(b.menuLink)}" target="_blank" rel="noopener noreferrer nofollow">Aktuelles Mittagsmenü ansehen ›</a>`
       :'<p class="meta">Für diese Woche ist noch kein Menü da.</p>'}
     ${b.menuUrl?`<p class="src"><a href="${esc(b.menuUrl)}" target="_blank" rel="noopener noreferrer nofollow">Original-Menü (PDF) ansehen</a></p>`:""}`;
   weekDlg.showModal();
