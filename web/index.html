@@ -23,14 +23,19 @@
 <section class="hero">
   <div class="hero-text">
     <p class="hand">Grüezi mitenand!</p>
-    <h1>Was steht heute<br><em>auf der Tafel?</em></h1>
+    <h1>Was steht heute <br><em>auf der Tafel?</em></h1>
     <p class="lead">Die Tagesmenüs der Beizen, Bäckereien und Konditoreien in deiner Nähe, schön ordentlich auf einer Karte, wie bei der Wirtin.</p>
     <div class="cta-row">
-      <button id="locate" class="stamp">Zeig mir, was es<br>in der Nähe gibt</button>
-      <p class="loc-note">Standort: <span id="locStatus">Zürich HB</span><br><span class="hand small">heute <b id="count">0</b> Gerichte bei <b id="countBiz">0</b> Betrieben</span></p>
+      <button id="locate" class="stamp">Zeig mir, was es <br>in der Nähe gibt</button>
+      <p class="loc-note">Standort: <span id="locStatus">Bahnhof Oerlikon</span><br><span class="hand small">heute <b id="count">0</b> Gerichte bei <b id="countBiz">0</b> Betrieben</span></p>
     </div>
   </div>
   <figure class="photo"><div class="photo-img"></div><figcaption>Tagesteller, frisch aus der Küche</figcaption></figure>
+</section>
+
+<section id="today" class="today" aria-labelledby="todayTitle">
+  <div class="today-head"><h2 id="todayTitle">Heute in der Nähe</h2><a href="#finder" class="today-all">Alle auf der Karte ›</a></div>
+  <div id="todayList" class="today-list"></div>
 </section>
 
 <div class="divider"><span>❦</span></div>
@@ -39,8 +44,14 @@
   <h2>Die Menükarte</h2>
   <div class="bar">
     <div class="days" id="days"></div>
-    <div class="radius"><label for="radius">Umkreis</label><input type="range" id="radius" min="0.5" max="10" step="0.5" value="2"><b id="radiusVal">2 km</b></div>
+    <div class="radius"><label for="radius">Umkreis</label><input type="range" id="radius" min="0.5" max="10" step="0.5" value="3"><b id="radiusVal">3 km</b></div>
     <div class="tabs"><button class="tab active" data-view="map">Karte</button><button class="tab" data-view="list">Liste</button></div>
+  </div>
+  <div class="quickf" id="quickf">
+    <button class="chip chip-open" data-f="open" aria-pressed="false"><span class="dot"></span>Jetzt offen</button>
+    <button class="chip" data-price="15" aria-pressed="false">bis Fr. 15</button>
+    <button class="chip" data-price="20" aria-pressed="false">bis Fr. 20</button>
+    <label class="sort">Sortieren: <select id="sort"><option value="near">am nächsten</option><option value="price">am günstigsten</option></select></label>
   </div>
   <div class="cats" id="cats"></div>
   <div class="chips" id="tags"></div>
